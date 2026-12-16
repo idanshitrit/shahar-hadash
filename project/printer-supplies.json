@@ -1,0 +1,951 @@
+{
+  "version": 3,
+  "groups": [
+    {
+      "id": "hp-m610",
+      "label": "HP LaserJet M610",
+      "models": [
+        "M610"
+      ]
+    },
+    {
+      "id": "lex-cs410",
+      "label": "Lexmark CS410",
+      "models": [
+        "CS410n",
+        "CS410dn"
+      ]
+    },
+    {
+      "id": "lex-ms81x",
+      "label": "Lexmark MS811 / MS812",
+      "models": [
+        "MS811dn",
+        "MS812dn"
+      ]
+    },
+    {
+      "id": "lex-ms415",
+      "label": "Lexmark MS415",
+      "models": [
+        "MS415dn"
+      ]
+    },
+    {
+      "id": "lex-ms421",
+      "label": "Lexmark MS421",
+      "models": [
+        "MS421",
+        "MS421dn",
+        "MS421dw"
+      ]
+    },
+    {
+      "id": "hp-m554",
+      "label": "HP Color LaserJet M554",
+      "models": [
+        "M554"
+      ]
+    },
+    {
+      "id": "hp-m402",
+      "label": "HP LaserJet M402",
+      "models": [
+        "M402dne"
+      ]
+    },
+    {
+      "id": "canon245",
+      "label": "Canon PG-245 / CL-246",
+      "models": [],
+      "usageLabel": "מדפסת Canon בלשכה",
+      "usageLocation": "לשכה"
+    },
+    {
+      "id": "hp-m401",
+      "label": "HP LaserJet M401 / M425",
+      "models": [
+        "M401",
+        "M401dn",
+        "M401dne",
+        "M401n",
+        "M401dw",
+        "M425",
+        "M425dn",
+        "M425dw"
+      ]
+    },
+    {
+      "id": "lex-cs421",
+      "label": "Lexmark CS421 / CS521 / CS622 · CX421 / CX522 / CX622 / CX625",
+      "models": [
+        "CS421",
+        "CS421dn",
+        "CS521",
+        "CS521dn",
+        "CS622",
+        "CS622de",
+        "CX421",
+        "CX421adn",
+        "CX522",
+        "CX522ade",
+        "CX522adhe",
+        "CX622",
+        "CX622ade",
+        "CX622adhe",
+        "CX625",
+        "CX625ade",
+        "CX625adhe"
+      ]
+    },
+    {
+      "id": "lex-mx51x",
+      "label": "Lexmark MX510 / MX511 / MX610 / MX611",
+      "models": [
+        "MX510",
+        "MX510de",
+        "MX511",
+        "MX511de",
+        "MX511dhe",
+        "MX610",
+        "MX610de",
+        "MX611",
+        "MX611de",
+        "MX611dhe"
+      ]
+    },
+    {
+      "id": "canon-t03",
+      "label": "Canon imageRUNNER ADVANCE 525 / 615 / 715",
+      "models": [
+        "imageRUNNER ADVANCE 525",
+        "imageRUNNER ADVANCE 615",
+        "imageRUNNER ADVANCE 715"
+      ]
+    }
+  ],
+  "supplies": [
+    {
+      "key": "hp147-black",
+      "group": "hp-m610",
+      "name": "טונר HP 147 שחור",
+      "category": "toner",
+      "skus": [
+        {
+          "code": "W1470A",
+          "label": ""
+        }
+      ],
+      "source": "https://support.hp.com/id-en/document/c06585948",
+      "note": "ל־M610 החלופה המאושרת היא 147A. הכמות הקיימת של HP 147 נשמרת כפי שנספרה; הסיומת שלה לא תועדה. 147X ו־147Y מיועדים ל־M611/M612.",
+      "color": "black",
+      "legacyNames": [
+        "טונר HP 147"
+      ]
+    },
+    {
+      "key": "hp-m610-maint",
+      "group": "hp-m610",
+      "name": "ערכת תחזוקה / פיוזר HP M610",
+      "category": "maintenance",
+      "skus": [
+        {
+          "code": "L0H24A",
+          "label": "110V"
+        },
+        {
+          "code": "L0H25A",
+          "label": "220V"
+        }
+      ],
+      "source": "https://www.hp.com/us-en/shop/pdp/hp-laserjet-110v-maintenance-kit-p-l0h24a--1",
+      "note": "יש להתאים למתח המדפסת. הערכה נספרת פעם אחת; לא נוסף פיוזר נפרד לאותו צורך."
+    },
+    {
+      "key": "hp-m610-transfer",
+      "group": "hp-m610",
+      "name": "גליל העברה HP M610",
+      "category": "transfer",
+      "skus": [
+        {
+          "code": "RM2-6800-000CN",
+          "label": ""
+        }
+      ],
+      "source": "https://support.hp.com/us-en/document/c06585994",
+      "note": ""
+    },
+    {
+      "key": "hp-m610-feed1",
+      "group": "hp-m610",
+      "name": "ערכת גלילי הזנה למגש 1 — HP M610",
+      "category": "feed",
+      "skus": [
+        {
+          "code": "J8J70-67903",
+          "label": ""
+        }
+      ],
+      "source": "https://support.hp.com/us-en/document/c06585994",
+      "note": "כוללת גליל איסוף ומפריד למגש הידני."
+    },
+    {
+      "key": "hp-m610-feed2",
+      "group": "hp-m610",
+      "name": "ערכת גלילי הזנה למגשים 2 ואילך — HP M610",
+      "category": "feed",
+      "skus": [
+        {
+          "code": "J8J70-67906",
+          "label": ""
+        }
+      ],
+      "source": "https://support.hp.com/us-en/document/c06585994",
+      "note": ""
+    },
+    {
+      "key": "hp212-black",
+      "group": "hp-m554",
+      "name": "טונר HP 212 שחור",
+      "category": "toner",
+      "skus": [
+        {
+          "code": "W2120X",
+          "label": "212X — תפוקה גבוהה"
+        },
+        {
+          "code": "W2120A",
+          "label": "212A — תפוקה רגילה"
+        }
+      ],
+      "source": "https://h10032.www1.hp.com/ctg/Manual/c06637211.pdf",
+      "note": "גרסאות A ו־X של אותו צבע מנוהלות יחד. התוף משולב במחסנית.",
+      "color": "black"
+    },
+    {
+      "key": "hp212-cyan",
+      "group": "hp-m554",
+      "name": "טונר HP 212 כחול / ציאן",
+      "category": "toner",
+      "skus": [
+        {
+          "code": "W2121X",
+          "label": "212X — תפוקה גבוהה"
+        },
+        {
+          "code": "W2121A",
+          "label": "212A — תפוקה רגילה"
+        }
+      ],
+      "source": "https://h10032.www1.hp.com/ctg/Manual/c06637211.pdf",
+      "note": "גרסאות A ו־X של אותו צבע מנוהלות יחד. התוף משולב במחסנית.",
+      "color": "cyan"
+    },
+    {
+      "key": "hp212-yellow",
+      "group": "hp-m554",
+      "name": "טונר HP 212 צהוב",
+      "category": "toner",
+      "skus": [
+        {
+          "code": "W2122X",
+          "label": "212X — תפוקה גבוהה"
+        },
+        {
+          "code": "W2122A",
+          "label": "212A — תפוקה רגילה"
+        }
+      ],
+      "source": "https://h10032.www1.hp.com/ctg/Manual/c06637211.pdf",
+      "note": "גרסאות A ו־X של אותו צבע מנוהלות יחד. התוף משולב במחסנית.",
+      "color": "yellow"
+    },
+    {
+      "key": "hp212-magenta",
+      "group": "hp-m554",
+      "name": "טונר HP 212 מג׳נטה",
+      "category": "toner",
+      "skus": [
+        {
+          "code": "W2123X",
+          "label": "212X — תפוקה גבוהה"
+        },
+        {
+          "code": "W2123A",
+          "label": "212A — תפוקה רגילה"
+        }
+      ],
+      "source": "https://h10032.www1.hp.com/ctg/Manual/c06637211.pdf",
+      "note": "גרסאות A ו־X של אותו צבע מנוהלות יחד. התוף משולב במחסנית.",
+      "color": "magenta"
+    },
+    {
+      "key": "hp-m554-waste",
+      "group": "hp-m554",
+      "name": "מיכל איסוף טונר HP M554 — B5L37A",
+      "category": "waste",
+      "skus": [
+        {
+          "code": "B5L37A",
+          "label": ""
+        }
+      ],
+      "source": "https://h10032.www1.hp.com/ctg/Manual/c06637211.pdf",
+      "note": ""
+    },
+    {
+      "key": "hp-m554-fuser",
+      "group": "hp-m554",
+      "name": "פיוזר HP M554",
+      "category": "maintenance",
+      "skus": [
+        {
+          "code": "B5L35A",
+          "label": "110V"
+        },
+        {
+          "code": "B5L36A",
+          "label": "220V"
+        },
+        {
+          "code": "B5L35-67901",
+          "label": "110V — מק״ט שירות"
+        },
+        {
+          "code": "B5L36-67901",
+          "label": "220V — מק״ט שירות"
+        }
+      ],
+      "source": "https://h10032.www1.hp.com/ctg/Manual/c06637211.pdf",
+      "note": "יש להתאים למתח המדפסת לפני בחירת החלופה."
+    },
+    {
+      "key": "hp-m554-transfer",
+      "group": "hp-m554",
+      "name": "ערכת חגורת וגליל העברה HP M554",
+      "category": "transfer",
+      "skus": [
+        {
+          "code": "B5L24-67901",
+          "label": ""
+        }
+      ],
+      "source": "https://h10032.www1.hp.com/ctg/Manual/c06637211.pdf",
+      "note": "כוללת חגורת העברה וגליל העברה משני. אין צורך לספור את אותם רכיבים שוב בנפרד."
+    },
+    {
+      "key": "hp-m554-feed1",
+      "group": "hp-m554",
+      "name": "ערכת גלילי הזנה למגש 1 — HP M554",
+      "category": "feed",
+      "skus": [
+        {
+          "code": "B5L24-67905",
+          "label": ""
+        }
+      ],
+      "source": "https://h10032.www1.hp.com/ctg/Manual/c06637211.pdf",
+      "note": ""
+    },
+    {
+      "key": "hp-m554-feed2",
+      "group": "hp-m554",
+      "name": "ערכת גלילי הזנה למגשים 2–5 — HP M554",
+      "category": "feed",
+      "skus": [
+        {
+          "code": "B5L24-67904",
+          "label": ""
+        }
+      ],
+      "source": "https://h10032.www1.hp.com/ctg/Manual/c06637211.pdf",
+      "note": ""
+    },
+    {
+      "key": "hp26-black",
+      "group": "hp-m402",
+      "name": "טונר HP 26 שחור",
+      "category": "toner",
+      "skus": [
+        {
+          "code": "CF226A",
+          "label": "26A — תפוקה רגילה"
+        },
+        {
+          "code": "CF226X",
+          "label": "26X — תפוקה גבוהה"
+        },
+        {
+          "code": "CF226XC",
+          "label": "חלופה חוזית"
+        }
+      ],
+      "source": "https://www.hp.com/us-en/shop/pdp/hp-laserjet-pro-m402dne-p-c5j91a-bgj--1",
+      "note": "התוף משולב במחסנית.",
+      "color": "black"
+    },
+    {
+      "key": "hp-m402-fuser",
+      "group": "hp-m402",
+      "name": "פיוזר HP M402",
+      "category": "maintenance",
+      "skus": [
+        {
+          "code": "RM2-2554-000CN",
+          "label": "110–127V"
+        },
+        {
+          "code": "RM2-2555-000CN",
+          "label": "220–240V"
+        }
+      ],
+      "source": "https://kaas.hpcloud.hp.com/pdf-public/pdf_11503765_en-US-1.pdf",
+      "note": "יש להתאים למתח המדפסת לפני בחירת החלופה."
+    },
+    {
+      "key": "hp-m402-transfer",
+      "group": "hp-m402",
+      "name": "גליל העברה HP M402",
+      "category": "transfer",
+      "skus": [
+        {
+          "code": "RM1-4023-000CN",
+          "label": ""
+        }
+      ],
+      "source": "https://kaas.hpcloud.hp.com/pdf-public/pdf_11503765_en-US-1.pdf",
+      "note": ""
+    },
+    {
+      "key": "hp-m402-feed",
+      "group": "hp-m402",
+      "name": "גליל איסוף למגש 2 — HP M402",
+      "category": "feed",
+      "skus": [
+        {
+          "code": "RM2-5452-010CN",
+          "label": ""
+        }
+      ],
+      "source": "https://kaas.hpcloud.hp.com/pdf-public/pdf_11503765_en-US-1.pdf",
+      "note": ""
+    },
+    {
+      "key": "hp-m402-separator",
+      "group": "hp-m402",
+      "name": "גליל הפרדה למגש 2 — HP M402",
+      "category": "feed",
+      "skus": [
+        {
+          "code": "RM2-5397-000CN",
+          "label": ""
+        }
+      ],
+      "source": "https://kaas.hpcloud.hp.com/pdf-public/pdf_11503765_en-US-1.pdf",
+      "note": ""
+    },
+    {
+      "key": "lex70-black",
+      "group": "lex-cs410",
+      "name": "טונר Lexmark 70C שחור",
+      "category": "toner",
+      "skus": [
+        {
+          "code": "70C1HK0",
+          "label": "תפוקה גבוהה — צפון אמריקה"
+        },
+        {
+          "code": "70C10K0",
+          "label": "תפוקה רגילה — צפון אמריקה"
+        },
+        {
+          "code": "70C0H10",
+          "label": "מחסנית רגילה בתפוקה גבוהה"
+        }
+      ],
+      "source": "https://publications.lexmark.com/publications/lexmark_hardware/CS41x/UG/html/en/ordering-supplies.html",
+      "note": "יש להתאים את אזור המחסנית לאזור המדפסת. החלופות של אותו צבע נספרות יחד.",
+      "color": "black"
+    },
+    {
+      "key": "lex70-cyan",
+      "group": "lex-cs410",
+      "name": "טונר Lexmark 70C כחול / ציאן",
+      "category": "toner",
+      "skus": [
+        {
+          "code": "70C1HC0",
+          "label": "תפוקה גבוהה — צפון אמריקה"
+        },
+        {
+          "code": "70C10C0",
+          "label": "תפוקה רגילה — צפון אמריקה"
+        },
+        {
+          "code": "70C0H20",
+          "label": "מחסנית רגילה בתפוקה גבוהה"
+        }
+      ],
+      "source": "https://publications.lexmark.com/publications/lexmark_hardware/CS41x/UG/html/en/ordering-supplies.html",
+      "note": "יש להתאים את אזור המחסנית לאזור המדפסת. החלופות של אותו צבע נספרות יחד.",
+      "color": "cyan"
+    },
+    {
+      "key": "lex70-magenta",
+      "group": "lex-cs410",
+      "name": "טונר Lexmark 70C מג׳נטה",
+      "category": "toner",
+      "skus": [
+        {
+          "code": "70C1HM0",
+          "label": "תפוקה גבוהה — צפון אמריקה"
+        },
+        {
+          "code": "70C10M0",
+          "label": "תפוקה רגילה — צפון אמריקה"
+        },
+        {
+          "code": "70C0H30",
+          "label": "מחסנית רגילה בתפוקה גבוהה"
+        }
+      ],
+      "source": "https://publications.lexmark.com/publications/lexmark_hardware/CS41x/UG/html/en/ordering-supplies.html",
+      "note": "יש להתאים את אזור המחסנית לאזור המדפסת. החלופות של אותו צבע נספרות יחד.",
+      "color": "magenta"
+    },
+    {
+      "key": "lex70-yellow",
+      "group": "lex-cs410",
+      "name": "טונר Lexmark 70C צהוב",
+      "category": "toner",
+      "skus": [
+        {
+          "code": "70C1HY0",
+          "label": "תפוקה גבוהה — צפון אמריקה"
+        },
+        {
+          "code": "70C10Y0",
+          "label": "תפוקה רגילה — צפון אמריקה"
+        },
+        {
+          "code": "70C0H40",
+          "label": "מחסנית רגילה בתפוקה גבוהה"
+        }
+      ],
+      "source": "https://publications.lexmark.com/publications/lexmark_hardware/CS41x/UG/html/en/ordering-supplies.html",
+      "note": "יש להתאים את אזור המחסנית לאזור המדפסת. החלופות של אותו צבע נספרות יחד.",
+      "color": "yellow"
+    },
+    {
+      "key": "lex-cs410-imaging",
+      "group": "lex-cs410",
+      "name": "ערכת הדמיה צבעונית Lexmark CS410 — 70C0Z50",
+      "category": "imaging",
+      "skus": [
+        {
+          "code": "70C0Z50",
+          "label": "700Z5 — שחור וצבע"
+        }
+      ],
+      "source": "https://publications.lexmark.com/publications/lexmark_hardware/CS41x/UG/html/en/ordering-supplies.html",
+      "note": "הערכה כוללת יחידות הדמיה שחור וצבע ומפתחים. לא נדרש מלאי נוסף של ערכת שחור חופפת."
+    },
+    {
+      "key": "lex-cs410-waste",
+      "group": "lex-cs410",
+      "name": "מיכל פסולת Lexmark CS410 — C540X75G",
+      "category": "waste",
+      "skus": [
+        {
+          "code": "C540X75G",
+          "label": ""
+        }
+      ],
+      "source": "https://www.lexmark.com/en_us/printers/supply/4584/Lexmark-C54x-X54x-18K-Waste-Container",
+      "note": ""
+    },
+    {
+      "key": "lex-cs410-maint",
+      "group": "lex-cs410",
+      "name": "ערכת תחזוקה Lexmark CS410",
+      "category": "maintenance",
+      "skus": [
+        {
+          "code": "40X7615",
+          "label": "110–120V"
+        },
+        {
+          "code": "40X7616",
+          "label": "220–240V"
+        }
+      ],
+      "source": "https://www.lexmark.com/en_us/printers/accessory/7616/Fuser-Maintenance-kit-110-120V",
+      "note": "כוללת פיוזר ויחידת העברת תמונה. יש להתאים מתח; לא נדרש מלאי נפרד של אותם רכיבים בתוך הערכה."
+    },
+    {
+      "key": "lex50-black",
+      "group": "lex-ms415",
+      "name": "טונר Lexmark 50F שחור",
+      "category": "toner",
+      "skus": [
+        {
+          "code": "50F1000",
+          "label": "תפוקה רגילה — צפון אמריקה"
+        },
+        {
+          "code": "50F1H00",
+          "label": "תפוקה גבוהה — צפון אמריקה"
+        },
+        {
+          "code": "50F1X00",
+          "label": "תפוקה גבוהה במיוחד — צפון אמריקה"
+        },
+        {
+          "code": "50F0XA0",
+          "label": "מחסנית רגילה בתפוקה גבוהה במיוחד"
+        }
+      ],
+      "source": "https://www.lexmark.com/en_us/printers/printer/9200/Lexmark-MS415dn",
+      "note": "מתאים ל־MS410 ול־MS415. מחסניות 50F1000, 50F1H00 ו־50F1X00 חולקות מלאי. המק״ט וההבחנה בין מקורי לתואם נשמרים בשם כל רשומת מלאי; קישורי הרכישה הם למק״טים המקוריים.",
+      "color": "black",
+      "legacyNames": [
+        "טונר Lexmark למדפסת MS410",
+        "טונר תואם Lexmark 501X שחור — LEXR-MS410-BLK"
+      ]
+    },
+    {
+      "key": "lex50-imaging",
+      "group": "lex-ms415",
+      "name": "יחידת הדמיה Lexmark 50F0Z00",
+      "category": "imaging",
+      "skus": [
+        {
+          "code": "50F0Z00",
+          "label": ""
+        },
+        {
+          "code": "50F0ZA0",
+          "label": ""
+        }
+      ],
+      "source": "https://www.lexmark.com/en_us/printers/printer/9200/Lexmark-MS415dn",
+      "note": ""
+    },
+    {
+      "key": "lex-ms415-fuser",
+      "group": "lex-ms415",
+      "name": "פיוזר Lexmark MS415",
+      "category": "maintenance",
+      "skus": [
+        {
+          "code": "40X8023",
+          "label": "110–120V"
+        },
+        {
+          "code": "40X8024",
+          "label": "220–240V"
+        }
+      ],
+      "source": "https://www.lexmark.com/en_us/printers/accessory/9228/Fuser-110-120V",
+      "note": "יש להתאים למתח המדפסת."
+    },
+    {
+      "key": "lex56-black",
+      "group": "lex-ms421",
+      "name": "טונר Lexmark 56F שחור",
+      "category": "toner",
+      "skus": [
+        {
+          "code": "56F1000",
+          "label": "תפוקה רגילה — צפון אמריקה"
+        },
+        {
+          "code": "56F1H00",
+          "label": "תפוקה גבוהה — צפון אמריקה"
+        },
+        {
+          "code": "56F1X00",
+          "label": "תפוקה גבוהה במיוחד — צפון אמריקה"
+        },
+        {
+          "code": "56F0XA0",
+          "label": "מחסנית רגילה בתפוקה גבוהה במיוחד"
+        }
+      ],
+      "source": "https://www.lexmark.com/en_us/printers/printer/11833/Lexmark-MS421dw",
+      "note": "מתאים ל־MS421dn ול־MS421dw. יש להתאים את אזור המחסנית לאזור המדפסת.",
+      "color": "black"
+    },
+    {
+      "key": "lex56-imaging",
+      "group": "lex-ms421",
+      "name": "יחידת הדמיה Lexmark MS421 — 56F0Z00",
+      "category": "imaging",
+      "skus": [
+        {
+          "code": "56F0Z00",
+          "label": ""
+        },
+        {
+          "code": "56F0ZA0",
+          "label": ""
+        }
+      ],
+      "source": "https://www.lexmark.com/en_us/printers/printer/11833/Lexmark-MS421dw",
+      "note": ""
+    },
+    {
+      "key": "lex-ms421-fuser",
+      "group": "lex-ms421",
+      "name": "פיוזר Lexmark MS421",
+      "category": "maintenance",
+      "skus": [
+        {
+          "code": "41X1178",
+          "label": "110V"
+        },
+        {
+          "code": "41X1179",
+          "label": "220V"
+        },
+        {
+          "code": "41X1180",
+          "label": "100V"
+        }
+      ],
+      "source": "https://shop.lexmark.com/wpo-catalog/GB_en/search/data_type%3Aassembly/assembly_id%3A2694",
+      "note": "יש להתאים למתח המדפסת."
+    },
+    {
+      "key": "lex-ms421-feed",
+      "group": "lex-ms421",
+      "name": "גליל איסוף למגש — Lexmark MS421",
+      "category": "feed",
+      "skus": [
+        {
+          "code": "41X1239",
+          "label": ""
+        }
+      ],
+      "source": "https://www.lexmark.com/en_us/printers/printer/11833/Lexmark-MS421dw",
+      "note": ""
+    },
+    {
+      "key": "lex-ms421-tire",
+      "group": "lex-ms421",
+      "name": "גומיית איסוף — Lexmark MS421",
+      "category": "feed",
+      "skus": [
+        {
+          "code": "41X0918",
+          "label": ""
+        }
+      ],
+      "source": "https://www.lexmark.com/en_us/printers/printer/11833/Lexmark-MS421dw",
+      "note": ""
+    },
+    {
+      "key": "lex52-black",
+      "group": "lex-ms81x",
+      "name": "טונר Lexmark 52D שחור",
+      "category": "toner",
+      "skus": [
+        {
+          "code": "52D1H00",
+          "label": "521H — תפוקה גבוהה"
+        },
+        {
+          "code": "52D1000",
+          "label": "תפוקה רגילה — צפון אמריקה"
+        },
+        {
+          "code": "52D1X00",
+          "label": "תפוקה גבוהה במיוחד — צפון אמריקה"
+        },
+        {
+          "code": "52D0XA0",
+          "label": "מחסנית רגילה בתפוקה גבוהה במיוחד"
+        }
+      ],
+      "source": "https://publications.lexmark.com/publications/lexmark_hardware/MS81x/UG/html/en/ordering-supplies-group.html",
+      "note": "מלאי משותף ל־MS811 ול־MS812. יש להתאים את אזור המחסנית לאזור המדפסת.",
+      "color": "black"
+    },
+    {
+      "key": "lex52-imaging",
+      "group": "lex-ms81x",
+      "name": "יחידת הדמיה Lexmark 52D0Z00",
+      "category": "imaging",
+      "skus": [
+        {
+          "code": "52D0Z00",
+          "label": ""
+        },
+        {
+          "code": "52D0ZA0",
+          "label": ""
+        }
+      ],
+      "source": "https://publications.lexmark.com/publications/lexmark_hardware/MS81x/UG/html/en/ordering-supplies-group.html",
+      "note": ""
+    },
+    {
+      "key": "lex-ms81x-maint",
+      "group": "lex-ms81x",
+      "name": "ערכת תחזוקה Lexmark MS811 / MS812",
+      "category": "maintenance",
+      "skus": [
+        {
+          "code": "40X8420",
+          "label": "110–120V, Letter, סוג 00"
+        },
+        {
+          "code": "40X8425",
+          "label": "110–120V, Letter, סוג 05"
+        },
+        {
+          "code": "40X8423",
+          "label": "110–120V, A4, סוג 03"
+        },
+        {
+          "code": "40X8428",
+          "label": "110–120V, A4, סוג 08"
+        },
+        {
+          "code": "40X8421",
+          "label": "220–240V, A4, סוג 01"
+        },
+        {
+          "code": "40X8426",
+          "label": "220–240V, A4, סוג 06"
+        },
+        {
+          "code": "40X8424",
+          "label": "220–240V, Letter, סוג 04"
+        },
+        {
+          "code": "40X8429",
+          "label": "220–240V, Letter, סוג 09"
+        }
+      ],
+      "source": "https://publications.lexmark.com/publications/lexmark_hardware/MS81x/UG/html/en/ordering-supplies-group.html",
+      "note": "כוללת פיוזר וגלילי איסוף, הפרדה והעברה. בוחרים לפי מתח, גודל נייר וסוג הערכה שמופיע במדפסת. אין צורך במלאי גלילים חופף נוסף."
+    },
+    {
+      "key": "canon245-black",
+      "group": "canon245",
+      "name": "מחסנית דיו Canon PG-245XL שחור",
+      "category": "toner",
+      "color": "black",
+      "minimumDefault": 2,
+      "skus": [
+        {
+          "code": "PG-245XL",
+          "label": "מחסנית דיו"
+        }
+      ],
+      "legacyNames": [
+        "מחסנית דיו Canon PG-245XL שחור"
+      ],
+      "source": "https://support.usa.canon.com/kb/index?cat=PRODUCTS&id=ART166742&page=content",
+      "note": "מיועדת למדפסת Canon בלשכה. מינימום קבוע של 2 מכל סוג. הדגם המדויק של המדפסת טרם צוין."
+    },
+    {
+      "key": "canon246-color",
+      "group": "canon245",
+      "name": "מחסנית דיו Canon CL-246 צבעוני",
+      "category": "toner",
+      "color": "color",
+      "minimumDefault": 2,
+      "skus": [
+        {
+          "code": "CL-246",
+          "label": "מחסנית דיו"
+        }
+      ],
+      "legacyNames": [
+        "מחסנית דיו Canon CL-246 צבעוני"
+      ],
+      "source": "https://support.usa.canon.com/kb/index?cat=PRODUCTS&id=ART166742&page=content",
+      "note": "מיועדת למדפסת Canon בלשכה. מינימום קבוע של 2 מכל סוג. הדגם המדויק של המדפסת טרם צוין."
+    },
+    {
+      "key": "hp80-black",
+      "group": "hp-m401",
+      "name": "טונר HP 80X שחור",
+      "category": "toner",
+      "color": "black",
+      "skus": [
+        {
+          "code": "CF280X",
+          "label": "80X — תפוקה גבוהה"
+        }
+      ],
+      "source": "https://www.hp.com/us-en/shop/pdp/hp-80x-high-yield-black-original-laserjet-toner-cartridge",
+      "note": "מתאים ל־HP LaserJet Pro M401 ול־M425. אינו חלופה לטונר 26A של M402."
+    },
+    {
+      "key": "lex78-black",
+      "group": "lex-cs421",
+      "name": "טונר Lexmark 78C שחור",
+      "category": "toner",
+      "color": "black",
+      "skus": [
+        {
+          "code": "78C10K0",
+          "label": "תפוקה רגילה - צפון אמריקה"
+        }
+      ],
+      "source": "https://www.lexmark.com/en_us/printers/supply/12550/Lexmark-CS-CX421-52x-62x-Black-Return-Program-2K-Toner-Cartr",
+      "note": "מתאים ל-CS421, CS521, CS622, CX421, CX522, CX622 ו-CX625. אינו חלופה ל-70C של CS410 או ל-78C10M0 מג׳נטה."
+    },
+    {
+      "key": "lex78-magenta",
+      "group": "lex-cs421",
+      "name": "טונר Lexmark 78C מג׳נטה",
+      "category": "toner",
+      "color": "magenta",
+      "skus": [
+        {
+          "code": "78C10M0",
+          "label": "תפוקה רגילה — צפון אמריקה"
+        }
+      ],
+      "legacyNames": [
+        "טונר תואם Lexmark 78C10M0-IPS מג׳נטה"
+      ],
+      "source": "https://publications.lexmark.com/publications/lexmark_hardware/CX421_CX522_CX622_CX625_MC2325_MC2425_MC2535_MC2640_XC2235_XC4240/UG/html/en/ordering-supplies-group.html",
+      "note": "מתאים ל־CS421, CS521, CS622, CX421, CX522, CX622 ו־CX625. אינו חלופה ל־70C של CS410. המק״ט וההבחנה בין מקורי לתואם נשמרים בשם כל רשומת מלאי; קישור הרכישה למק״ט המקורי."
+    },
+    {
+      "key": "lex60-black",
+      "group": "lex-mx51x",
+      "name": "טונר Lexmark 601XE שחור",
+      "category": "toner",
+      "color": "black",
+      "skus": [
+        {
+          "code": "60F1X0E",
+          "label": "601XE — תפוקה גבוהה במיוחד"
+        }
+      ],
+      "source": "https://www.lexmark.com/b2b/MSRP/US-MSRP-Price-List_050325.pdf",
+      "note": "לפי האריזה והקטלוג: MX510, MX511, MX610 ו־MX611. משפחת 60F נפרדת מ־50F של MS410/MS415."
+    },
+    {
+      "key": "canon-t03-black",
+      "group": "canon-t03",
+      "name": "טונר Canon T03 שחור",
+      "category": "toner",
+      "color": "black",
+      "skus": [
+        {
+          "code": "T03",
+          "label": "Black"
+        }
+      ],
+      "source": "https://oip.manual.canon/USRMA-3916-zz-CS-715-koKR/contents/devu-mainte-repl_parts.html",
+      "note": "לפי האריזה: imageRUNNER ADVANCE 525 / 615 / 715. זהו טונר לייזר נפרד ממחסניות הדיו PG-245 / CL-246 של המדפסת בלשכה."
+    }
+  ]
+}

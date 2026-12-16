@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 250" aria-hidden="true" class="deskArt">
+<defs>
+<linearGradient id="alloy"><stop stop-color="#9fa5ac"/><stop offset=".17" stop-color="#fafbfc"/><stop offset=".65" stop-color="#ced2d8"/><stop offset="1" stop-color="#a4abb2"/></linearGradient>
+<linearGradient id="base" x2="0" y2="1"><stop stop-color="#535a62"/><stop offset=".8" stop-color="#dadde1"/><stop offset=".94" stop-color="#fafafa"/><stop offset="1" stop-color="#a0a5aa"/></linearGradient>
+<linearGradient id="sky" x2=".65" y2="1"><stop stop-color="#edfaff"/><stop offset=".52" stop-color="#81c9ff"/><stop offset="1" stop-color="#125bee"/></linearGradient>
+<linearGradient id="fold" x2=".3" y2="1"><stop stop-color="#f3ffff"/><stop offset=".32" stop-color="#7eafff"/><stop offset=".68" stop-color="#2953e6"/><stop offset="1" stop-color="#101759"/></linearGradient>
+<linearGradient id="light" x2="1" y2=".4"><stop stop-color="#bfd6ff"/><stop offset=".42" stop-color="#4782ff"/><stop offset="1" stop-color="#1329a7"/></linearGradient>
+<filter id="soft"><feGaussianBlur stdDeviation="5"/></filter>
+<clipPath id="lcd"><rect x="35" y="22" width="270" height="152" rx="3"/></clipPath>
+<pattern id="keys" width="10" height="4" patternUnits="userSpaceOnUse"><rect width="9" height="3.3" rx=".8" fill="#fcfcfc"/></pattern>
+</defs>
+<ellipse cx="170" cy="219" rx="132" ry="6" fill="#172032" opacity=".16" filter="url(#soft)"/>
+<path d="M147 175H193L196 209Q196 212 210 214H130Q144 212 144 209Z" fill="url(#base)"/>
+<rect x="129" y="213" width="82" height="3" rx="1.5" fill="url(#alloy)" stroke="#aaaeb2" stroke-width=".6"/>
+<rect x="27" y="14" width="286" height="168" rx="9" fill="#121316" stroke="url(#alloy)" stroke-width="2"/>
+<g clip-path="url(#lcd)">
+<path fill="url(#sky)" d="M35 22H305V174H35Z"/>
+<path fill="url(#fold)" d="M0 20C112 242 175 -18 342 42V202H0Z"/>
+<path fill="url(#light)" d="M-5 80C115 234 222 8 326 58V188H0Z"/>
+<path fill="url(#fold)" d="M25 165C145 185 210 45 315 83V197H25Z"/>
+<path fill="url(#sky)" d="M93 182C230 105 272 96 329 151L331 197Z"/>
+</g>
+<circle cx="170" cy="18" r="1.3" fill="#313848"/>
+<path d="M75 221H219L226 238H68Z" fill="#999faa" stroke="#b7bbc2" stroke-width="4" stroke-linejoin="round"/>
+<path d="M75 220H219L226 236H68Z" fill="url(#keys)" stroke="#e0e2e5" stroke-width="2" stroke-linejoin="round"/>
+<rect x="122" y="232" width="44" height="3.4" fill="white" rx="1"/>
+<ellipse cx="253" cy="235" rx="17" ry="3" opacity=".24" filter="url(#soft)"/>
+<path d="M240 231Q240 218 253 218T266 231Q266 237 253 237T240 231" fill="url(#alloy)" stroke="#c6c9cc" stroke-width=".6"/>
+</svg>

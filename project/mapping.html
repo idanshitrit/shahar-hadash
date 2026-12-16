@@ -1,0 +1,925 @@
+<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>שחר חדש</title><style>
+:root{font:16px Arial,sans-serif;color:#172739;background:#edf2f6;--navy:#10263c;--accent:#1458a3;--edge:#d8e3eb}*{box-sizing:border-box}body{margin:0}button,input,select{font:inherit}button{cursor:pointer;border:1px solid var(--edge);border-radius:9px;padding:.75rem 1rem;background:white;color:#1b3349}button:hover{filter:brightness(.96)}button:disabled{opacity:.55;cursor:default}.primary{background:var(--accent);color:white;border-color:var(--accent)}header{background:var(--navy);color:white;padding:1.1rem max(5vw,1rem);display:flex;align-items:center;justify-content:space-between;gap:1rem}.brand{display:flex;align-items:center;gap:.8rem}.mark{width:44px;height:44px;border-radius:12px;background:#a6c3e7;color:#12233a;display:grid;place-items:center}.mark svg{width:25px}.brand b{font-size:1.25rem}.brand small{display:block;margin-top:.2rem;color:#b9ccdc}.identity{display:flex;gap:.7rem;align-items:center}main{max-width:1240px;margin:auto;padding:2rem 1.25rem}.hero{border-radius:18px;padding:1.8rem 2rem;background:linear-gradient(115deg,#14485a,#142d47 75%);color:#fff;display:flex;justify-content:space-between;align-items:center;gap:1rem}.hero h1{font-size:clamp(1.8rem,4vw,2.8rem);margin:0 0 .5rem}.hero p{margin:0;color:#cbdce8}.hero button{background:#a6c3e7;border:none;color:#12233a;font-weight:bold}.voice{margin-top:1rem;background:#fafcff;border:1px solid #b5c4d8;border-radius:14px;padding:1rem 1.2rem;display:flex;justify-content:space-between;gap:1rem;align-items:center}.voice p{margin:.3rem 0 0;color:#415b6b}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:.75rem;margin:1rem 0}.metric,.panel{background:white;border:1px solid var(--edge);border-radius:14px}.metric{padding:.9rem 1rem}.metric strong{display:block;font-size:1.65rem;margin-top:.35rem}.panel{padding:1.1rem;margin-top:1rem}.panel h2{margin:.1rem 0 .65rem}nav,.tools,.formActions{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}nav{margin-top:1rem}nav button[aria-selected="true"]{background:#dce9f2;border-color:#9eb6c8;font-weight:bold}.tools{justify-content:space-between;margin-bottom:1rem}.table{overflow:auto}table{width:100%;border-collapse:collapse;text-align:right;white-space:nowrap}th,td{padding:.8rem;border-bottom:1px solid #e6edf2}th{background:#f0f5f8;color:#30485e;font-size:.9rem}.badge{display:inline-block;border-radius:6px;padding:.3rem .55rem;background:#e2e9f3;color:#072a5b;font-weight:bold}.warn{background:#ffedce;color:#7b4600}.bad{background:#fbe3e5;color:#94283a}.muted{color:#486070}.empty{padding:2.4rem 1rem;text-align:center;color:#486070}.auth{max-width:440px;margin:6vh auto}.auth p{line-height:1.5}form{display:grid;gap:.85rem}label{display:grid;gap:.3rem;font-weight:bold}input,select{padding:.7rem .75rem;border-radius:8px;border:1px solid #aabecf;min-width:0;width:100%;background:white;color:#172739}.tools input{max-width:320px}.error{color:#9a2032;margin:0;min-height:1em}.notice{min-height:1em;color:var(--accent)}dialog{border:none;border-radius:17px;padding:1.4rem;width:min(540px,94vw);max-height:90vh;color:inherit;box-shadow:0 15px 70px #0f263c45}dialog::backdrop{background:#0b1e32aa}dialog h2{margin:0 0 .8rem}.transcript{font-size:clamp(1.35rem,4vw,2.05rem);line-height:1.3;margin:.3rem 0 .8rem;padding:1rem;border-radius:12px;background:#e2e9f3;color:#12253e;overflow-wrap:anywhere}.cols{display:grid;grid-template-columns:1fr 1fr;gap:.75rem}[hidden]{display:none!important}@media(max-width:650px){main{padding:1rem .75rem}.hero{padding:1.2rem;align-items:flex-start;flex-direction:column}.voice{align-items:flex-start;flex-direction:column}.metric{padding:.65rem;font-size:.87rem}.identity span{display:none}.panel{padding:.75rem}}
+
+#botToggle{position:fixed;bottom:1rem;left:1rem;z-index:2;box-shadow:0 6px 20px #0005}
+#botBox{position:fixed;inset:auto auto 4.5rem 1rem;width:min(370px,calc(100vw - 2rem));z-index:2;box-shadow:0 6px 25px #0006}
+#botToggle{width:3.1rem;height:3.1rem;padding:0;border-radius:50%;font-size:1.3rem}
+#botHistory{display:grid;gap:.5rem;max-height:min(45vh,22rem);overflow:auto;margin-bottom:.75rem}
+#botHistory:empty{display:none}
+#botHistory p{line-height:1.45;margin:0;padding:.55rem .75rem;border-radius:9px;overflow-wrap:anywhere;background:#edf2f6}
+#botHistory .chatRequest{justify-self:start;background:#e2e9f3}
+#botForm{grid-template-columns:minmax(0,1fr) auto;gap:.4rem}
+#app{padding-bottom:3.4rem}
+.roundCell{display:grid;gap:.45rem;justify-items:start}
+.roundActions{display:flex;gap:.35rem;flex-wrap:wrap}
+.roundActions button{padding:.4rem .6rem}
+.roundPending{background:#edf2f6;color:#486070}
+.roundSwap{color:var(--accent);font-weight:bold}
+.roundWeek{display:block;margin:.25rem 0}
+.officeLayout{display:grid;grid-template-columns:minmax(10rem,15rem) minmax(0,1fr);gap:1.25rem}
+.officeList{display:grid;gap:.4rem;align-content:start}
+.officeList button{text-align:right;overflow-wrap:anywhere}
+.officeList button[aria-current="true"]{background:#dce9f2;border-color:#9eb6c8;font-weight:bold}
+.floorTabs{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:1rem}
+.floorTabs [aria-pressed="true"]{background:#dce9f2;border-color:#9eb6c8;font-weight:bold}
+.network-adsl{background:#fceaca;color:#754400}
+.network-green{background:#cde5ff;color:#173f78}
+.network-clean{background:#e1f3ff;color:#185472}
+.network-managed{background:#e1eaff;color:#274878}
+.network-admin{background:#1d4ed8;color:#fff}
+.officeDetail section{margin-top:1.4rem}
+.officeDetail h3{margin:.3rem 0}
+.officeDetail p,.officeDetail td{white-space:normal;overflow-wrap:anywhere}
+.officeDetail td button{white-space:nowrap}
+textarea{display:block;width:100%;font:inherit;padding:.7rem;border:1px solid #aabecf;border-radius:8px;resize:vertical}
+@media(max-width:650px){.officeLayout{grid-template-columns:1fr}.officeList{max-height:12rem;overflow:auto}}
+
+:root{--navy:#172b41;--accent:#1458a3;--edge:#dce5ee;color:#14283c;background:#f1f5f9;font-family:system-ui,Arial,sans-serif}
+body{min-height:100vh;background:radial-gradient(ellipse at top right,#e7f2f6,transparent 55%),#f1f5f9}
+header{background:#fbfdff;color:var(--navy);border-bottom:1px solid var(--edge);padding:.85rem max(2vw,1rem)}
+.brand small{color:#4c6176}
+.mark{width:42px;height:42px;background:#e0e8f3;color:#1458a3;border:1px solid #c8d5e6}
+main{max-width:1440px;padding:1.5rem clamp(.85rem,2.5vw,2rem)}
+#app{display:grid;grid-template-columns:minmax(11rem,13rem) minmax(0,1fr);gap:1.2rem;align-items:start}
+.workspace{min-width:0}
+button.danger{color:#94283a;border-color:#edc9cf;background:#fff7f8}
+.appNav{position:sticky;top:1rem;display:grid;gap:.25rem;align-content:start;margin:0;padding:.55rem;background:#fbfdff;border:1px solid var(--edge);border-radius:12px;box-shadow:0 6px 20px #17365208}
+.appNav button{text-align:start;border-color:transparent;background:transparent;border-radius:7px;font-weight:600}
+.appNav button[aria-selected="true"]{color:#174d91;background:#e5ebf4;border:1px solid #c5d3e6;border-inline-start:3px solid var(--accent)}
+.workspace #panel{margin-top:0}
+#warehouseLead{margin-bottom:1rem}
+.hero{color:#14283c;background:linear-gradient(112deg,#edf7fa,#f9fcff 76%);border:1px solid #d4e5ef;border-radius:13px;padding:clamp(1rem,3vw,1.8rem)}
+.hero h1{font-size:clamp(1.55rem,3vw,2.25rem)}
+.hero p{color:#4c6176}
+.hero button{background:var(--accent);color:#fff}
+.panel,.metric{border-radius:12px;box-shadow:0 6px 20px #17365208}
+.panel{padding:clamp(.8rem,2vw,1.4rem)}
+.metric{border-top:2px solid #c9d5e5}
+.metric strong{font-variant-numeric:tabular-nums;color:#193a51}
+.voice{border-radius:10px;background:#f8fcfd;border-color:#d7dfeb}
+.warehouseNav{gap:.25rem;padding:.3rem;background:#e7eef5;border-radius:9px;width:fit-content;max-width:100%}
+.warehouseNav button{background:transparent;border-color:transparent;padding:.55rem .85rem}
+.warehouseNav button[aria-selected="true"]{background:#fff;border-color:#d7e2ec;color:#183d54;box-shadow:0 2px 5px #19395410}
+.table{border:1px solid var(--edge);border-radius:9px}
+th{background:#f0f5fa;color:#3d566d}
+tbody tr:nth-child(even) td{background:#fbfdff}
+tbody tr:hover td{background:#f1f8fb}
+tbody tr:last-child td,tbody tr:last-child th{border-bottom:0}
+.officeList{border-inline-end:1px solid var(--edge);padding-inline-end:.7rem}
+.officeList button[aria-current="true"],.floorTabs [aria-pressed="true"]{background:#e5ebf4;color:#174d91;border-color:#c5d3e6}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #1458a3;outline-offset:2px}
+@media(max-width:780px){
+ #app{grid-template-columns:minmax(0,1fr);gap:.8rem}
+ .appNav{position:static;display:flex;flex-wrap:nowrap;overflow:auto}
+ .appNav button{white-space:nowrap;flex:0 0 auto}
+ .appNav button[aria-selected="true"]{border-inline-start:1px solid #c5d3e6;border-bottom:2px solid var(--accent)}
+}
+@media(max-width:650px){.officeList{border-inline-end:0;padding-inline-end:0}}
+.stationCheck{display:flex;align-items:center;gap:.5rem;margin-block:.35rem}
+.stationCheck input{width:auto;min-height:0;margin:0}
+#editor fieldset{border:1px solid #c5d2df;border-radius:8px;margin:0;padding:.5rem .75rem}
+</style><style>
+#app{display:block}.auth{margin:1.5rem auto}.missionHero{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:clamp(1rem,4vw,3rem);border:1px solid #cee3ee;border-radius:17px;background:linear-gradient(120deg,#edf2fa,#fdfdfe);overflow:hidden}
+.missionHero h1{font-size:clamp(2rem,5vw,3.6rem);margin:0}.missionHero p{color:#4c6176;margin:.55rem 0 0}.floorArt{display:grid;gap:.32rem;min-width:5rem;transform:skewY(-8deg)}.floorArt span{border:1px solid #a9bad4;background:#e2eaf4;color:#113567;font-weight:700;border-radius:5px;padding:.25rem 1rem;text-align:center}.floorMetric{text-align:start}.floorMetric[aria-pressed=true]{border-color:#6581a8;background:#edf2f9}
+.stationCheck{display:flex;align-items:center;gap:.5rem;margin-block:.35rem}
+.stationCheck input{width:auto;min-height:0;margin:0}
+#editor fieldset{border:1px solid #c5d2df;border-radius:8px;margin:0;padding:.5rem .75rem}
+.missionHero{min-height:244px;background:radial-gradient(ellipse at 18% 78%,#244477,transparent 45%),linear-gradient(125deg,#16354a,#112338);color:#fff}
+.missionHero p{color:#d5e8ef}
+.stationNetwork{display:flex;align-items:baseline;gap:.35rem;flex-wrap:wrap;margin-block:.25rem}
+.networkFields{display:grid;gap:.7rem;padding:.35rem .6rem .8rem}
+.officeDetail .formActions button{display:grid;place-items:center;padding:.55rem}
+
+@media(max-width:650px){.missionHero{min-height:196px}.missionHero h1{font-size:1.75rem}}
+.officeGroup{display:grid;gap:.35rem;padding:.65rem 0;border-bottom:1px solid var(--edge)}
+.officeGroup:first-child{padding-top:0}
+.officeGroup:last-child{border-bottom:0}
+.officeGroup h3,.officeGroup p{margin:0;padding:.15rem .35rem}
+.officeGroup h3{font-size:.95rem;color:#3b566d}
+.printDevices{padding-top:1rem;margin-top:1rem;border-top:1px solid var(--edge)}
+.printDevices h3,.printDevices p{margin:0}
+.printDevices ul{list-style:none;padding:0;margin:0;display:grid;gap:.4rem}
+.printDevices li{display:flex;align-items:center;flex-wrap:wrap;gap:.65rem;padding:.75rem;border:1px solid var(--edge);border-radius:9px;background:#fbfdff}
+.printDevices li button{margin-inline-start:auto;padding:.3rem .55rem}
+.printController{display:inline-flex;align-items:center;gap:.35rem;color:#486070}
+__PURCHASING_CSS__
+.printPlace{display:inline-flex;align-items:center;gap:.3rem;padding:.25rem .5rem;border-radius:6px;background:#edf3f8;color:#23435e}
+.officeOverview{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:.8rem;margin:1rem 0}
+.officeOverviewCard{display:flex;align-items:center;gap:.7rem;text-align:start;padding:1rem;border-radius:12px;background:white}
+.officeOverviewCard>svg{flex:none;width:32px;height:32px;color:var(--accent)}
+.officeOverviewCard strong,.officeOverviewCard small{display:block}
+.officeOverviewCard small{margin-top:.4rem;color:#486070}
+.officePrinterCount{display:inline-flex;align-items:center;gap:.3rem;margin-inline-start:auto;color:var(--accent)}
+.unitOffices h4{margin:.35rem .5rem;font-size:.9rem;color:#486070}
+.unitOffices button[data-office]{display:flex;align-items:center;gap:.4rem}
+.officeEmpty{display:flex;align-items:center;gap:.8rem;padding:1rem;border:1px dashed var(--edge);border-radius:10px;color:#486070;margin:.8rem 0}
+.officeEmpty p{margin:0}
+.stationList{display:grid;gap:1rem}
+.stationCard{min-width:0;border:1px solid var(--edge);border-radius:12px;overflow:hidden;background:#fff}
+.stationHeader{padding:.7rem 1rem;background:#eaeff5;color:#142745;border-bottom:1px solid #d7dee9}
+.stationHeader h4{margin:0;overflow-wrap:anywhere;font-size:1.1rem}
+.stationHeader button{padding:.38rem .7rem}
+.stationBody{padding:.9rem 1rem}
+.stationBody h5{font-size:.95rem;margin:0 0 .45rem}
+.stationConnections,.stationMeta{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:.65rem}
+.stationConnection,.stationMeta>div{min-width:0;background:#f5f8fb;border:1px solid var(--edge);border-radius:8px;padding:.65rem;overflow-wrap:anywhere}
+.stationConnection>div,.stationConnection p{margin:.35rem 0 0}
+.stationMeta{margin-top:.75rem}
+.stationMeta dl{margin:0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.35rem}
+.stationMeta dd{margin:0}
+.phoneLabel{display:inline-flex;align-items:center;gap:.4rem}
+.phoneIcon{width:1.15rem;height:1.15rem;flex:none;color:var(--accent)}
+.stationBody details{margin-top:.75rem}
+.unitButton{font-weight:700}
+.unitOffices{display:grid;gap:.35rem;padding:.2rem .65rem .5rem 0;border-inline-start:2px solid var(--edge)}
+.unitOffices p{margin:.2rem 0}
+.presenceMark{display:inline-grid;place-items:center;vertical-align:middle;width:1.35rem;height:1.35rem;border:1px solid #a1adba;border-radius:3px;background:#f3f5f7;color:#46576a;font-weight:700;line-height:1}
+.presenceMark.isPresent{background:#dee8f3;border-color:#728eae;color:#14345b}
+.unitToolbar{display:flex;align-items:end;justify-content:space-between;gap:.45rem;margin-bottom:.4rem}
+.unitToolbar label{flex:1;min-width:0;font-size:.9rem}
+.unitToolbar select{padding:.45rem}
+#unitOrder{display:grid;place-items:center;min-width:40px;min-height:40px;padding:.4rem;background:#fff;border:1px solid var(--edge);border-radius:9px;cursor:pointer;list-style:none}
+#unitOrder::-webkit-details-marker{display:none}
+#unitOrder:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.unitFilter{position:relative}
+.unitOptions{position:absolute;z-index:2;inset-inline-end:0;display:grid;gap:.2rem;min-width:8rem;padding:.3rem;background:#fff;border:1px solid var(--edge);border-radius:9px;box-shadow:0 5px 18px #17365222}
+.unitOptions button{white-space:nowrap}
+.unitOptions button[aria-pressed=true]{background:#e5ebf4;color:#174d91;border-color:#91a9c9}
+.floorGroup{display:grid;gap:.35rem;border:1px solid var(--edge);border-radius:9px;padding:.45rem;background:#f4f8fb}
+.floorGroup+.floorGroup{margin-top:.35rem}
+.floorGroup h3{margin:.1rem .3rem .25rem;color:#3b566d;font-size:.95rem}
+.officeList #addOffice{background:var(--accent);color:#fff}
+.missionHero{position:relative;isolation:isolate;min-height:clamp(150px,19vw,220px);background:linear-gradient(112deg,#edf2fa,#f5fafc);color:#172b41}
+.missionHero p{color:#4c6176}
+.cityBackdrop{position:absolute;z-index:-1;inset:0;background:url('__MISSION_SKYLINE__') no-repeat left 6% bottom -1px;background-size:auto 95%;mix-blend-mode:multiply;opacity:.075;pointer-events:none}
+.stationHeader,.stationPerson{display:flex;align-items:center;gap:.65rem}
+.stationPerson{min-width:0}
+.stationHeader{justify-content:space-between}
+.avatar{width:42px;height:42px;flex:none;display:inline-grid;place-items:center;border-radius:50%;object-fit:cover;background:#e0e8f3;color:#203757;font-weight:700}
+#accountAvatar{display:flex}
+#accountAvatar .avatar{width:32px;height:32px;font-size:.8rem}
+.floorLabel{margin-inline-start:.5rem;color:#486070;font-size:.9rem}
+.missionFooter{display:flex;justify-content:flex-start;margin-top:.8rem}
+.missionFooter img{object-fit:contain;mix-blend-mode:multiply}
+#historyFilters{display:flex;flex-wrap:wrap;align-items:end;gap:.6rem;margin:.8rem 0 1rem}
+.historyEntries{list-style:none;margin:0;padding:0}
+.historyEntries li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.4rem 1rem;border-top:1px solid var(--edge);padding:.7rem 0}
+.historyEntries strong{display:block;margin-bottom:.18rem}
+
+.homeNav,.dashboardLink{display:inline-flex;align-items:center;min-height:2.5rem;padding:.55rem .75rem;border-radius:8px;background:#e5ebf4;color:#174d91;text-decoration:none;font-weight:700}
+.homeNav:hover,.dashboardLink:hover{background:#d1dceb}
+.statsGrid,.statsMetrics{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+.homeHistoryList,.chartRows,.chartLegend{list-style:none;margin:.4rem 0;padding:0}
+.homeHistoryList li{padding:.35rem 0;border-bottom:1px solid var(--edge)}
+.homeHistoryList small{display:block;color:#486070}
+.statsMetrics{margin-bottom:1rem}
+.statsMetrics>div,.statsChart{background:#f6fafb;border:1px solid var(--edge);padding:1rem;border-radius:10px}
+.statsMetrics strong{display:block;font-size:1.65rem;color:#174d91}
+.statsChart h3{margin:0 0 .5rem}
+.chartRows li+li{margin-top:.45rem}
+.chartRows li>div:first-child{display:flex;justify-content:space-between;gap:.5rem;margin-bottom:.2rem}
+.barTrack{height:.48rem;border-radius:99px;background:#dde8eb;overflow:hidden}
+.barTrack span{display:block;height:100%;background:#1681ac;border-radius:99px}
+.donutLayout{display:flex;flex-wrap:wrap;gap:.65rem 1rem;align-items:center}
+.donut{width:7.5rem;aspect-ratio:1;border-radius:50%;display:grid;place-items:center}
+.donut b{width:56%;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:#f6fafb;font-size:1.2rem}
+.chartLegend li{display:flex;gap:.42rem;align-items:center;margin:.2rem 0}
+.chartLegend small{font-weight:400}
+.chartKey{width:.65rem;height:.65rem;border-radius:3px;flex:none}
+
+.homeHeading{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.5rem 1rem;margin:.15rem 0 1rem}
+.homeHeading h1{margin:0;font-size:clamp(1.75rem,4vw,2.75rem);letter-spacing:-.04em}
+.homeHeading time{color:#486070}
+.homeGrid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:1rem}
+.homeTile{min-width:0;padding:clamp(1rem,2.4vw,1.55rem);border-radius:16px;border:1px solid var(--edge);background:#fff;box-shadow:0 8px 25px #1736520a}
+.homeTileHeader{display:flex;align-items:center;justify-content:space-between;gap:.65rem;flex-wrap:wrap;margin-bottom:.85rem}
+.homeTileHeader h2,.homeWarehouse h2{margin:0;font-size:1.2rem}
+.homeTileHeader .dashboardLink{font-size:.85rem;min-height:2.15rem;padding:.4rem .65rem}
+.homeMap{grid-column:span 7;color:#fff;background:radial-gradient(ellipse at 0 5%,#254777,transparent 58%),linear-gradient(125deg,#173551,#103342);border-color:transparent}
+.homeMap .dashboardLink{background:#bcd1ec;color:#12233a}
+.homeMap .dashboardLink:hover{background:#dbe8f9}
+.homeStats{grid-column:span 5;background:#eff3f8;border-color:#d2dce9}
+.homeStats .donut{width:clamp(6.5rem,10vw,9rem)}
+.homeStats .donut b{background:#eff3f8}
+.homeStats .donutLayout{min-height:9rem;gap:1rem 1.4rem}
+.homeRounds{grid-column:span 5}
+.homeActivity{grid-column:span 7}
+.homeTotals{display:flex;gap:1.5rem;margin:0 0 1rem}
+.homeTotals>div{display:flex;flex-direction:column-reverse;min-width:4.5rem}
+.homeTotals dt,.mapCities span{color:#d2dcea}
+.homeTotals dd{margin:0;font-size:clamp(2rem,5vw,3.4rem);font-weight:750;line-height:1.1;font-variant-numeric:tabular-nums}
+.mapCities{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem}
+.mapCities>div{display:grid;gap:.15rem;border-top:1px solid #ffffff55;padding-top:.55rem}
+.mapCities span{font-size:.9rem}
+.homeSlots{padding:0;margin:0;list-style:none}
+.homeSlots li{display:flex;align-items:center;flex-wrap:wrap;gap:.5rem .65rem;padding:.45rem 0;border-bottom:1px solid var(--edge)}
+.homeSlots time{font-variant-numeric:tabular-nums;color:#36586d}
+.slotStatus{margin-inline-start:auto;border-radius:6px;background:#ecf1f6;color:#375165;padding:.2rem .42rem;font-size:.83rem}
+.homeActivity .homeHistoryList{margin:0}
+.homeWarehouse{margin-top:1.25rem}
+#homeWarehouse{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr));gap:.75rem;margin-top:.65rem}
+.homeShortcut{display:grid;grid-template-columns:auto 1fr;align-items:baseline;gap:.2rem .4rem;min-width:0;padding:.85rem 1rem;background:#fff;color:#173652;border:1px solid var(--edge);border-radius:11px;text-decoration:none}
+.homeShortcut:hover{border-color:#92a8c5;background:#f6f9fc}
+.shortcutTitle,.homeShortcut small{grid-column:1/-1}
+.shortcutTitle{font-weight:700}
+.homeShortcut strong{font-size:1.55rem;color:#174d91;line-height:1.15}
+.homeShortcut small{color:#486070}
+@media(max-width:800px){.homeTile{grid-column:span 6}.homeMap{grid-column:span 12}.homeActivity{grid-column:span 12}}
+@media(max-width:560px){.homeTile{grid-column:1/-1}.homeTileHeader{margin-bottom:.65rem}.homeGrid{gap:.75rem}}
+</style><style>
+.stationVisual{display:grid;gap:.7rem;padding:.85rem 1rem;background:linear-gradient(#fcfeff,#f1f7f9);border-bottom:1px solid #e2ebef}
+.visualShared{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:.55rem 1.1rem}
+.visualShared>div{display:grid;justify-items:center;gap:.15rem}
+.visualShared small{color:#486070;font-weight:650}
+.visualNetworks{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,8rem),1fr));gap:.5rem;margin:0;padding:0}
+.visualNetwork{display:grid;justify-items:center;gap:.3rem;align-content:start;min-width:0;padding:.45rem .4rem;background:#fff;border:1px solid #dce9ef;border-radius:8px}
+.visualNetwork .badge{text-align:center;font-size:.82rem}
+.visualNetworkArt{display:flex;justify-content:center;align-items:center;gap:.1rem;min-height:2.75rem}
+.visualDisplay{position:relative;display:inline-flex;padding-top:.35rem}
+.visualDisplay>.equipment-camera{position:absolute;top:-.13rem;left:50%;transform:translateX(-50%);background:#fff;border-radius:4px}
+.visualDisplay>.equipment-camera svg{width:15px;height:15px}
+.visualNetworkArt>.equipment-speaker svg{width:19px;height:19px}
+.equipmentIcons{display:inline-flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:.18rem;color:#2f586d}
+.equipmentIcons svg{width:22px;height:22px}
+.equipment-screen svg{width:31px;height:31px}
+.visualShared .equipment-screen svg{width:34px;height:34px}
+.equipment-kvm{color:#675892}
+.equipment-camera,.equipment-speaker{color:#12376a}
+.equipmentIcons bdi{font-weight:700;font-size:.8rem}
+.stationCard{position:relative}
+.stationDisclosure>summary{cursor:pointer;display:block;list-style:none}
+.stationDisclosure>summary::-webkit-details-marker{display:none}
+.stationDisclosure>summary:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.stationDisclosure>summary:hover .stationHeader{background:#dbe4ef}
+.stationDisclosure[open]>summary .stationHeader{background:#d9e2ef}
+.stationCard:has(>.stationEdit) .stationHeader{padding-inline-end:5.5rem;min-height:3rem}
+.stationEdit{position:absolute;z-index:1;top:.45rem;inset-inline-end:.65rem;padding:.38rem .7rem}
+.stationDisclosureLabel{display:flex;align-items:center;gap:.45rem;padding:.62rem 1rem;color:#174d91;font-weight:650}
+.stationDisclosureLabel::before{content:"";width:.42rem;height:.42rem;transform:rotate(45deg);border-inline-end:2px solid currentColor;border-block-end:2px solid currentColor}
+.stationDisclosure[open]>summary .stationDisclosureLabel{border-bottom:1px solid #e2ebef}
+.stationDisclosure[open]>summary .stationDisclosureLabel::before{transform:rotate(225deg)}
+.stationCollapseLabel,.stationDisclosure[open]>summary .stationExpandLabel{display:none}
+.stationDisclosure[open]>summary .stationCollapseLabel{display:inline}
+.stationVisual p{margin:0;font-size:.88rem}
+@media(max-width:480px){.stationVisual{padding:.65rem}.visualNetworks{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<style>__SITE_NAVIGATION_CSS__.screenChoice{display:flex;align-items:center;justify-content:space-between;gap:.5rem;padding:.15rem 0}
+.screenChoice>label:last-child:not(.stationCheck){display:flex;align-items:center;gap:.4rem;font-size:.88rem}
+.screenChoice input[type=number]{width:5rem;padding:.35rem}
+.network-dark{background:#37465b;color:#fff}
+.network-light{background:#f4f1e5;color:#544923;border:1px solid #d9d1b5}
+</style></head><body><header>__SITE_NAVIGATION__<div id="identity" class="identity" hidden><span id="who"></span><a class="homeNav" id="homeNav" href="/" hidden>חזרה למסך הבית</a><details id="profileMenu" class="profileMenu"><summary aria-label="תפריט פרופיל" title="תפריט פרופיל"><span id="accountAvatar"></span></summary><div class="profileMenuActions"><button type="button" id="logout">התנתקות</button></div></details></div><a class="siteEmblemLink" href="/" aria-label="שחר חדש · מסך הבית"><img class="siteEmblem" src="__MISSION_EMBLEM__" alt="סמל המשלחת" width="46" height="46"></a></header>
+__SITE_LOADING__<main>
+
+<section class="panel auth" id="auth" hidden><h2>כניסת צוות</h2><p class="muted">התחברו עם חשבון הצוות הקיים.</p><form id="authForm"><label>שם משתמש<input name="username" required dir="ltr" autocomplete="username"></label><label>סיסמה<input name="password" required type="password" dir="ltr" autocomplete="current-password"></label><label class="rememberLogin"><input type="checkbox" name="remember">תזכור אותי במכשיר הזה עד שנה</label><p class="error" role="alert"></p><button class="primary">כניסה</button></form><p><a href="/warehouse?login=1">הגדרת חשבון או איפוס סיסמה</a></p></section>
+<section class="panel auth" id="passwordChange" hidden><h2>בחירת סיסמה חדשה</h2>
+<p class="muted">יש לבחור סיסמה חדשה בת 12 תווים לפחות כדי להמשיך.</p><form id="passwordChangeForm">
+<label>סיסמה חדשה<input type="password" name="password" autocomplete="new-password" minlength="12" maxlength="128" required dir="ltr"></label>
+<label>אימות סיסמה חדשה<input type="password" name="confirmPassword" autocomplete="new-password" minlength="12" maxlength="128" required dir="ltr"></label>
+<p class="error" role="alert"></p><button class="primary">שמירה והמשך</button></form></section><section id="app" hidden><div class="siteContent"><div class="hero categoryHero" id="mappingHero" hidden><h1>מיפוי המשלחת</h1></div><nav class="sectionTabs" id="mappingTabs" aria-label="מיפוי המשלחת" hidden>
+<a href="/#mapping" data-mapping-tab="panel">משרדים ועמדות</a><a href="/#stats" data-mapping-tab="stats">סטטיסטיקות</a>
+<a href="/#history" data-mapping-tab="history">היסטוריית מיפוי</a></nav>
+<section id="home" hidden aria-labelledby="homeTitle">
+<div class="hero categoryHero homeHeading"><h1 id="homeTitle">בית</h1><time id="homeDate"></time></div>
+<div class="homeGrid">
+<article class="homeTile homeMap"><div class="homeTileHeader"><h2>מיפוי עמדות</h2><a class="dashboardLink" href="#mapping">למיפוי</a></div><div id="homeMapping"></div></article>
+<article class="homeTile homeStats"><div class="homeTileHeader"><h2>עמדות לפי מיקום</h2><a class="dashboardLink" href="#stats">לסטטיסטיקות</a></div><div id="homeStats"></div></article>
+<article class="homeTile homeRounds"><div class="homeTileHeader"><h2>סבב השחרות והלבנות</h2><a class="dashboardLink" href="/warehouse?view=rounds">לתורנויות</a></div><div id="homeRounds"></div></article>
+<article class="homeTile homeActivity"><div class="homeTileHeader"><h2>שינויים אחרונים</h2><a class="dashboardLink" href="#history">להיסטוריה</a></div><div id="homeHistory" aria-live="polite"></div></article>
+</div>
+<section class="homeWarehouse" aria-labelledby="homeWarehouseTitle"><h2 id="homeWarehouseTitle">מחסן וניהול צוות</h2><div id="homeWarehouse"></div></section>
+</section>
+<section class="panel" id="stats" hidden aria-labelledby="statsTitle"><div class="tools"><h2 id="statsTitle">סטטיסטיקות מיפוי</h2>
+<label>מיקום<select id="statsLocation"><option value="">כל המיקומים</option><option value="nyc">ניו יורק</option><option value="washington">וושינגטון</option></select></label></div>
+<div id="statsResults"></div></section>
+<section class="panel" id="panel" hidden></section>
+<section class="panel" id="history" hidden aria-labelledby="historyTitle"><h2 id="historyTitle">היסטוריית מיפוי</h2>
+<form id="historyFilters"><label>מתאריך<input id="historyFrom" type="date"></label><label>עד תאריך<input id="historyTo" type="date"></label>
+<button id="clearHistoryDates" type="button">ניקוי סינון</button></form><div id="historyResults" aria-live="polite"></div></section></div></section>
+<p id="notice" class="notice" role="status"></p></main><dialog id="modal"><h2 id="modalTitle"></h2><div id="heard" class="transcript" aria-live="polite" hidden></div><form id="editor"></form></dialog>
+<script>__SITE_LOADING_SCRIPT__
+const $=id=>document.getElementById(id);
+let state={},mode,editorContext={};
+function esc(value){return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+const options=(values,selected)=>values.map(v=>'<option'+(v===selected?' selected':'')+'>'+esc(v)+'</option>').join('');
+const formData=form=>Object.fromEntries(new FormData(form));
+const sessionKey='warehouse.session';
+function readSession(){try{return sessionStorage.getItem(sessionKey);}catch{return null;}}
+function saveSession(token){try{if(token)sessionStorage.setItem(sessionKey,token);else sessionStorage.removeItem(sessionKey);}catch{}}
+let sessionToken=readSession();
+async function api(action,data){
+ const headers={};
+ if(sessionToken)headers.Authorization='Bearer '+sessionToken;
+ if(data)headers['Content-Type']='application/json';
+ const prefix=['login','logout','changePassword'].includes(action)?'/api/':'/mapping/api/';
+ const response=await fetch(prefix+action,{headers,...(data?{method:'POST',body:JSON.stringify(data)}:{})});
+ const result=await response.json();
+ if(!response.ok) throw new Error(result.error);
+ if(result.sessionToken){sessionToken=result.sessionToken;saveSession(sessionToken);}
+ if(action==='logout'||(action==='state'&&!result.user)){sessionToken=null;saveSession(null);}
+ return result;
+}
+function openEditor(action,title,fields,submit){
+ mode=action;editorContext={};
+ $('modalTitle').textContent=title;
+ $('heard').hidden=true;
+ $('editor').innerHTML=fields+'<p class="error" role="alert"></p><div class="formActions"><button class="primary">'+submit+'</button><button type="button" id="cancel">ביטול</button></div>';
+ $('cancel').onclick=()=> $('modal').close();
+ if(!$('modal').open)$('modal').showModal();
+}
+let selectedOffice;
+let selectedUnit;
+let selectedLocation='nyc';
+let unitsByFloor=false;
+let selectedFloor='10';
+const floorLabels={'10':'קומה 10','11':'קומה 11','12':'קומה 12','':'ללא קומה'};
+const networkColors=new Map([
+ ['ADSL','adsl'],['ירוקה','green'],['ירוקה נקייה','clean'],
+ ['מנוהלת','managed'],['ניהולית','admin'],['השחרה','dark'],['הלבנה','light']
+]);
+const countedNetworks=new Set(['השחרה','הלבנה']);
+function networkBadge(type){
+ const color=networkColors.get(type);
+ return '<span class="badge '+(color?'network-'+color:'roundPending')+'">'+esc(type||'—')+'</span>';
+}
+function officeIcon(label,path){
+ return '<svg role="img" aria-label="'+label+'" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">'+path+'</svg>';
+}
+function avatar(name,username=name){
+ const normalize=value=>String(value??'').trim().toLowerCase().replace(/_/g,' ').replace(/\s+/g,' ');
+ const keys=[normalize(name),normalize(username)];
+ const portrait=(state.portraits??[]).find(person=>person.names.some(alias=>keys.includes(normalize(alias))));
+ if(portrait&&/^data:image\/webp;base64,[a-z0-9+/=]+$/i.test(portrait.image))
+  return '<img class="avatar" src="'+esc(portrait.image)+'" alt="" width="46" height="46">';
+ const initials=String(name??'').trim().split(/\s+/).slice(0,2).map(word=>word[0]??'').join('');
+ return '<span class="avatar avatarInitials" aria-hidden="true">'+esc(initials||'•')+'</span>';
+}
+const phoneTypes=[
+ ['iptlPhone','טלפון IPTEL','<rect x="6" y="3" width="13" height="18" rx="2"/><path d="M8 8h9m-8 4h1m4 0h1m-6 4h1m4 0h1M3 5v14"/>'],
+ ['missionPhone','טלפון משלחת','<path d="M8 3H5a2 2 0 0 0-2 2 16 16 0 0 0 16 16 2 2 0 0 0 2-2v-3l-5-2-2 2a12 12 0 0 1-6-6l2-2-2-5Z"/>']
+];
+function phoneIcon(path){
+ return '<svg class="phoneIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+path+'</svg>';
+}
+function phoneLabel(label,path){
+ return '<span class="phoneLabel">'+phoneIcon(path)+esc(label)+'</span>';
+}
+const equipmentArt={
+ screen:'<rect x="2.5" y="4" width="19" height="12" rx="2"/><path d="M12 16v4m-4 0h8"/>',
+ computer:'<rect x="6" y="2.5" width="12" height="19" rx="2"/><path d="M9 6h6m-6 3h6m-6 7h1m-1 2.5h1"/>',
+ kvm:'<rect x="2.5" y="8" width="19" height="8" rx="2"/><path d="M6 12h2m3 0h2m3 0h2M7 8V5m10 3V5m-5 11v3"/>',
+ camera:'<rect x="3" y="6" width="18" height="11" rx="4"/><circle cx="12" cy="11.5" r="2.5"/><path d="M8 20h8m-4-3v3"/>',
+ speaker:'<rect x="6" y="2.5" width="12" height="19" rx="2"/><circle cx="12" cy="8" r="1.4"/><circle cx="12" cy="15" r="2.6"/>'
+};
+function equipmentIcons(kind,label,count){
+ if(!count)return '';
+ const icon='<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">'+equipmentArt[kind]+'</svg>';
+ return '<span class="equipmentIcons equipment-'+kind+'" role="img" aria-label="'+esc(label+' '+count)+'" title="'+esc(label+' '+count)+'">'+
+  (count>6?icon+'<bdi aria-hidden="true">× '+count+'</bdi>':icon.repeat(count))+'</span>';
+}
+function stationEquipment(station){
+ const networks=station.networks??[];
+ const screens=equipmentIcons('screen','מסכים פיזיים',station.screenCount??0);
+ const kvm=station.hasKvm?equipmentIcons('kvm','KVM',1):'';
+ const unassignedMedia=['camera','speaker'].map(key=>
+  station[key]===true&&!networks.some(network=>network[key]===true)?
+   equipmentIcons(key,key==='camera'?'מצלמה ללא שיוך לרשת':'רמקול ללא שיוך לרשת',1):'').join('');
+ const shared=[
+  screens&&'<div>'+screens+'<small>מסכים בעמדה</small></div>',
+  ...phoneTypes.filter(([key])=>station[key]===true).map(([,label,path])=>
+   '<div><span class="equipmentIcons">'+phoneIcon(path)+'</span><small>'+esc(label)+'</small></div>'),
+  kvm&&'<div>'+kvm+'<small>'+esc(station.kvmType?'KVM '+station.kvmType:'KVM')+'</small></div>',
+  unassignedMedia&&'<div><span>'+unassignedMedia+'</span><small>ציוד ללא שיוך לרשת</small></div>'
+ ].filter(Boolean).join('');
+ const networkScenes=networks.map(network=>{
+  const camera=network.camera===true?equipmentIcons('camera','מצלמה',1):'';
+  const speaker=network.speaker===true?equipmentIcons('speaker','רמקול',1):'';
+  const display=camera||speaker?'<span class="visualDisplay">'+equipmentIcons('screen','איור שיוך לרשת',1)+camera+'</span>':'';
+  return '<li class="visualNetwork"><div class="visualNetworkArt">'+display+speaker+
+   equipmentIcons('computer','מחשבים לפי שיוך הרשת',network.count??1)+'</div>'+networkBadge(network.type)+'</li>';
+ }).join('');
+ if(!shared&&!networkScenes)return '<div class="stationVisual"><p class="muted">טרם תועד ציוד בעמדה.</p></div>';
+ return '<div class="stationVisual">'+(shared?'<div class="visualShared">'+shared+'</div>':'')+
+  (networkScenes?'<ul class="visualNetworks" aria-label="ציוד לפי רשת">'+networkScenes+'</ul>':'')+
+  (networkScenes&&networks.some(network=>network.camera===true||network.speaker===true)?
+    '<p class="muted">איור הרשת מציג שיוך מצלמה ורמקול. מספר המסכים הפיזיים מופיע מעל הרשתות.</p>':'')+'</div>';
+}
+const printKinds={printer:'מדפסת',scanner:'סורק'};
+const printArt={
+ printer:'<path d="M6 8V3h12v5M6 17H3V8h18v9h-3M6 14h12v7H6zM17 11h1"/>',
+ scanner:'<path d="M3 14h18v7H3zM3 14l2-3 12-7M6 17h1m3 0h8"/>'
+};
+function renderPrintDevices(target,devices,context,admin){
+ target.hidden=!devices.length;
+ target.innerHTML=devices.length?'<section class="printDevices"><h3>'+esc(context.title??'מדפסות וסורקים')+'</h3><ul>'+devices.map((device,index)=>
+  '<li data-print-scope="'+esc(device.printContext?.scope??context.scope)+'"><span class="phoneLabel">'+officeIcon(printKinds[device.kind],printArt[device.kind])+
+   '<strong>'+esc(printKinds[device.kind])+'</strong></span>'+networkBadge(device.network)+
+   '<span class="printPlace">מיקום: '+esc((device.printContext?.scope??context.scope)==='central'?(device.location||'מרכזית'):(context.officeName??state.offices.find(office=>office.id===context.office)?.name??'משרד'))+'</span>'+
+   (device.model?'<span dir="auto">'+esc(device.model)+'</span><a class="amazonPurchase" href="'+esc(amazonPartUrl(device.model,/^(MS|CS)/i.test(device.model)?'Lexmark':/^M(402|554|610)/i.test(device.model)?'HP':''))+'" target="_blank" rel="noopener noreferrer" aria-label="'+esc('חיפוש לרכישה באמזון: '+device.model)+'">Amazon</a>':'')+
+   (typeof device.hasController==='boolean'?'<span class="printController">בקר <span class="presenceMark'+(device.hasController?' isPresent':'')+'" role="img" aria-label="'+(device.hasController?'קיים בקר הדפסה':'ללא בקר הדפסה')+'">'+(device.hasController?'✓':'✕')+'</span></span>':'')+
+   (admin?'<button type="button" data-print-edit="'+index+'">עריכה</button>':'')+'</li>').join('')+'</ul></section>':'';
+ if(!admin)return;
+ target.querySelectorAll('[data-print-edit]').forEach(button=>{
+  button.onclick=()=>{
+   const device=devices[Number(button.dataset.printEdit)];
+   openPrintEditor(device.printContext??context,device);
+  };
+ });
+}
+function openPrintEditor(context,device){
+ openEditor('printDevice',device?'עריכת מדפסת או סורק':'הוספת מדפסת או סורק',
+  (!device&&context.unit&&context.office?'<label>שיוך<select name="placement"><option value="office"'+(context.scope==='office'?' selected':'')+'>במשרד</option><option value="central"'+(context.scope==='central'?' selected':'')+'>מרכזי · '+esc(context.unit)+'</option></select></label>':'')+
+  '<label>סוג ציוד<select required name="kind"><option value="">בחרו סוג ציוד</option>'+
+  Object.entries(printKinds).map(([key,label])=>'<option value="'+key+'"'+(device?.kind===key?' selected':'')+'>'+label+'</option>').join('')+
+  '</select></label><label>רשת<select required name="network"><option value="">בחרו רשת</option>'+
+  options(['ירוקה','ניהולית'],device?.network)+'</select></label>'+
+  '<label>דגם<select name="model"><option value="">לא צוין</option>'+options([...new Set([...(state.printModels??[]),...(device?.model?[device.model]:[])])],device?.model)+'</select></label>'+
+  '<label id="printLocation"'+(context.scope==='central'?'':' hidden')+'>מיקום בתוך היחידה<input name="location" maxlength="100" value="'+esc(device?.location||(context.scope==='central'?'מרכזית':''))+'"'+(context.scope==='central'?' required':' disabled')+'></label>'+
+  '<label>בקר הדפסה<select name="controller"><option value="">לא תועד</option><option value="yes"'+(device?.hasController===true?' selected':'')+'>☑</option><option value="no"'+(device?.hasController===false?' selected':'')+'>☒</option></select></label>'+
+  (device?'<button type="button" class="danger" id="deletePrintDevice">מחיקה</button>':''),'שמירה');
+ editorContext={...context,entry:device?.id};
+ const placement=$('editor').elements.placement;
+ if(placement)placement.onchange=()=>{
+  editorContext.scope=placement.value;
+  $('printLocation').hidden=placement.value!=='central';
+  $('editor').elements.location.disabled=placement.value!=='central';
+  $('editor').elements.location.required=placement.value==='central';
+ };
+ if(device)$('deletePrintDevice').onclick=()=>{
+  openEditor('printDevice','מחיקת ציוד','<p>למחוק את הפריט ממיפוי הציוד?</p>','מחיקה');
+  editorContext={...context,entry:device.id,remove:true};
+ };
+}
+function renderOffices(panel){
+ const admin=state.user.role==='admin';
+ const washington=selectedLocation==='washington';
+ const locationOffices=state.offices.filter(office=>(office.siteLocation??'nyc')===selectedLocation);
+ const units=washington?[{floor:'',unit:''}]:
+  Object.entries(state.officeUnits).flatMap(([floor,names])=>names.map(unit=>({floor,unit})));
+ for(const office of locationOffices){
+  const floor=office.floor??'', unit=office.unit??'';
+  if(!units.some(group=>group.floor===floor&&group.unit===unit))units.push({floor,unit});
+ }
+ const unitNumber=unit=>Number(unit.match(/^מש["״]ן\s+(\d+)$/)?.[1]??Infinity);
+ units.sort((a,b)=>{
+  const first=unitNumber(a.unit), second=unitNumber(b.unit);
+  return first===second?Number(!a.unit)-Number(!b.unit):first-second;
+ });
+ const group=units.find(item=>item.floor===selectedFloor&&item.unit===selectedUnit)??units[0];
+ selectedFloor=group?.floor??'';
+ selectedUnit=group?.unit;
+ const offices=locationOffices.filter(o=>(o.floor??'')===selectedFloor&&(o.unit??'')===selectedUnit)
+  .sort((a,b)=>a.name.localeCompare(b.name,'he',{numeric:true}));
+ const office=offices.find(o=>o.id===selectedOffice);
+ selectedOffice=office?.id;
+ const renderUnit=(item,index)=>{
+  const active=item===group;
+  const label=washington?'משרדים':item.unit||'ללא שיוך ליחידה';
+  const duplicate=units.some(other=>other!==item&&other.unit===item.unit);
+  const button='<button class="unitButton" data-unit="'+index+'" aria-current="'+active+'">'+
+   esc(label)+(duplicate?' · '+esc(floorLabels[item.floor]??''):'')+'</button>';
+  if(!active)return button;
+  const buttons=offices.map(o=>'<button data-office="'+esc(o.id)+'" aria-label="'+esc(o.name)+'" aria-current="'+String(o===office)+'">'+officeIcon('משרד','<path d="M4 21V3h16v18M9 21v-5h6v5M8 7h1m6 0h1M8 11h1m6 0h1"/>')+esc(o.name)+((o.printDevices??[]).some(device=>device.kind==='printer')?'<span class="officePrinterCount">'+officeIcon('מדפסת',printArt.printer)+'</span>':'')+'</button>').join('');
+  const add=admin&&(washington||!!item.unit)?
+   '<button class="primary" id="addOffice">＋ הוספת משרד</button>':'';
+  return button+'<div class="unitOffices">'+(buttons?'<h4>משרדים</h4>'+buttons:'')+add+'<button type="button" data-shared-overview>מדפסות משותפות</button></div>';
+ };
+ const officeList=unitsByFloor&&!washington?['10','11','12',''].map(floor=>{
+  const items=units.map((item,index)=>item.floor===floor?renderUnit(item,index):'').join('');
+  return items?'<section class="floorGroup"><h3>'+floorLabels[floor]+'</h3>'+items+'</section>':'';
+ }).join(''):units.map(renderUnit).join('');
+ panel.innerHTML='<div class="tools"><h2>מחשוב לפי משרד</h2></div>'+
+   '<div class="officeLayout"><aside class="officeList" aria-label="יחידות ומשרדים">'+
+   '<div class="unitToolbar"><label>מיקום<select id="mappingLocation"><option value="nyc">ניו יורק</option>'+
+   '<option value="washington">וושינגטון</option></select></label>'+
+   (washington?'':'<details class="unitFilter"><summary id="unitOrder" aria-label="סידור יחידות" title="סידור יחידות">'+
+   '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 5h18l-7 8v5l-4 2v-7z"/></svg></summary><div class="unitOptions" role="group" aria-label="סידור יחידות">'+
+   '<button type="button" data-order="general" aria-pressed="'+!unitsByFloor+'">כללי</button>'+
+   '<button type="button" data-order="floor" aria-pressed="'+unitsByFloor+'">לפי קומות</button></div></details>')+'</div>'+
+   (officeList||'<p class="muted">אין יחידות להצגה.</p>')+
+   '</aside><div class="officeDetail" id="officeDetail"></div></div>';
+ $('mappingLocation').value=selectedLocation;
+ $('mappingLocation').onchange=event=>{
+  selectedLocation=event.target.value;
+  selectedFloor=selectedLocation==='nyc'?'10':'';
+  selectedUnit=undefined;
+  selectedOffice=undefined;
+  draw();
+  $('mappingLocation').focus();
+ };
+ panel.querySelectorAll('[data-order]').forEach(button=>button.onclick=()=>{
+  unitsByFloor=button.dataset.order==='floor';
+  renderOffices(panel);
+  $('unitOrder').focus();
+ });
+ panel.querySelectorAll('[data-unit]').forEach(button=>button.onclick=()=>{
+  const next=units[Number(button.dataset.unit)];
+  selectedFloor=next.floor;
+  selectedUnit=next.unit;
+  selectedOffice=undefined;
+  draw();
+  panel.querySelector('[data-unit][aria-current="true"]')?.focus();
+ });
+ if($('addOffice'))$('addOffice').onclick=()=>openOfficeEditor('office');
+ panel.querySelectorAll('[data-shared-overview]').forEach(button=>button.onclick=()=>{selectedOffice=undefined;draw();});
+ const chooseOffice=(id,selector)=>{
+  selectedOffice=id;
+  renderOffices(panel);
+  panel.querySelector(selector)?.focus();
+ };
+ panel.querySelectorAll('[data-office]').forEach(button=>button.onclick=()=>
+  chooseOffice(button.dataset.office,'[data-office][aria-current="true"]'));
+ const centralContext={scope:'central',unit:selectedUnit,floor:selectedFloor};
+ const centralDevices=(state.centralPrintDevices??[]).filter(device=>
+  !washington&&device.unit===selectedUnit&&device.floor===selectedFloor)
+  .map(device=>({...device,printContext:centralContext}));
+ const canAddCentral=!washington&&!!selectedUnit;
+ if(!office){
+  const detail=$('officeDetail');
+  const officeCards=offices.map(item=>{
+   const printers=(item.printDevices??[]).filter(device=>device.kind==='printer').length;
+   return '<button type="button" class="officeOverviewCard" data-open-office="'+esc(item.id)+'" aria-label="'+esc('פתיחת משרד '+item.name)+'">'+
+    officeIcon('משרד','<path d="M4 21V3h16v18M9 21v-5h6v5M8 7h1m6 0h1M8 11h1m6 0h1"/>')+
+    '<span><strong>משרד · '+esc(item.name)+'</strong><small>'+((item.stations??[]).length?esc(item.stations.length)+' עמדות':'מוכן להוספת עמדות')+'</small></span>'+
+    (printers?'<span class="officePrinterCount">'+officeIcon('מדפסות במשרד',printArt.printer)+'<b>'+printers+'</b></span>':'')+'</button>';
+  }).join('');
+  detail.innerHTML='<div class="tools"><div><h2>'+esc(selectedUnit??'משרדים')+'</h2><span class="floorLabel">'+esc(floorLabels[selectedFloor]??'')+'</span></div>'+
+   (admin&&canAddCentral?'<button type="button" id="addCentralPrintDevice" aria-label="הוספת מדפסת או סורק משותפים" title="הוספת מדפסת או סורק משותפים">'+officeIcon('הוספת מדפסת או סורק',printArt.printer)+'</button>':'')+'</div>'+
+   (officeCards?'<h3>משרדים ביחידה</h3><div class="officeOverview">'+officeCards+'</div>':'')+'<div id="officePrintDevices"></div>';
+  renderPrintDevices($('officePrintDevices'),centralDevices,{...centralContext,title:'מדפסות וסורקים משותפים'},admin);
+  if($('addCentralPrintDevice'))$('addCentralPrintDevice').onclick=()=>openPrintEditor(centralContext);
+  detail.querySelectorAll('[data-open-office]').forEach(button=>button.onclick=()=>chooseOffice(button.dataset.openOffice,'[data-office][aria-current="true"]'));
+  return;
+ }
+ const stations=office.stations??[];
+ const devices=office.devices??[];
+ const unassigned=devices.filter(d=>!stations.some(station=>(station.deviceIds??[]).includes(d.id)));
+ const presence=present=>'<span class="presenceMark'+(present?' isPresent':'')+
+  '" role="img" aria-label="'+(present?'קיים':'לא קיים')+'">'+(present?'✓':'✕')+'</span>';
+ const stationCards=stations.map(station=>{
+  const networks=station.networks??[];
+  const linked=devices.filter(d=>(station.deviceIds??[]).includes(d.id));
+  const legacy=linked.length?'<details><summary>ציוד קיים ('+linked.length+')</summary><ul>'+
+   linked.map(d=>'<li>'+esc([d.name,d.type,d.model,d.serial,d.asset,d.location,d.notes,
+    office.networks.find(n=>n.id===d.network)?.name].filter(Boolean).join(' · '))+'</li>').join('')+'</ul></details>':'';
+  const networkCards=networks.map(network=>{
+   return '<div class="stationConnection">'+networkBadge(network.type)+(network.count!=null?' <bdi>× '+esc(network.count)+'</bdi>':'')+
+    '<div class="muted">מצלמה: '+presence(network.camera??station.camera)+
+    ' · רמקול: '+presence(network.speaker??station.speaker)+'</div>'+
+    (network.notes?'<p>'+esc(network.notes)+'</p>':'')+'</div>';
+  }).join('');
+  return '<article class="stationCard">'+
+   (admin?'<button class="stationEdit" data-edit="officeStation" data-entry="'+esc(station.id)+'" aria-label="'+esc('עריכת עמדה '+station.name)+'">עריכה</button>':'')+
+   '<details class="stationDisclosure" name="office-stations"><summary>'+
+   '<div class="stationHeader"><h4 dir="auto">'+esc(station.name)+'</h4></div>'+
+   stationEquipment(station)+'<span class="stationDisclosureLabel"><span class="stationExpandLabel">הצגת פרטי העמדה</span>'+
+   '<span class="stationCollapseLabel">סגירת פרטי העמדה</span></span></summary><div class="stationBody"><h5>רשתות</h5>'+
+   (networkCards?'<div class="stationConnections">'+networkCards+'</div>':'<p class="muted">אין רשתות משויכות</p>')+
+   '<div class="stationMeta"><div><h5>טלפונייה</h5><dl>'+phoneTypes.map(([key,label,path])=>
+    '<dt>'+phoneLabel(label,path)+'</dt><dd>'+presence(station[key])+'</dd>').join('')+'</dl></div>'+
+   '<div><h5>נתונים נוספים</h5><dl><dt>כמות מסכים</dt><dd>'+esc(station.screenCount??'—')+
+   '</dd><dt>סוג מסך</dt><dd>'+esc(station.screenModelCounts?.length?station.screenModelCounts.map(({model,count})=>model+' × '+count).join(' · '):station.screenType||'—')+
+   '</dd><dt>KVM</dt><dd>'+(station.hasKvm==null?'—':presence(station.hasKvm))+
+   '</dd>'+(station.hasKvm?'<dt>סוג KVM</dt><dd>'+esc(station.kvmType||'—')+'</dd>':'')+'</dl></div></div>'+
+   (station.notes?'<p class="muted">'+esc(station.notes)+'</p>':'')+legacy+'</div></details></article>';
+
+ });
+ const detail=$('officeDetail');
+ detail.innerHTML='<button type="button" id="backToUnit">כל מיפוי '+esc(selectedUnit??'היחידה')+'</button><div class="tools"><div><h2>משרד · '+esc(office.name)+'</h2>'+
+   (office.unit?'<span class="badge">'+esc(office.unit)+'</span>':'')+
+   (office.floor?'<span class="floorLabel">'+esc(floorLabels[office.floor]??office.floor)+'</span>':'')+
+   (office.location?'<span class="muted">'+esc(office.location)+'</span>':'')+'</div>'+
+   (admin?'<div class="formActions"><button type="button" data-edit="office" title="עריכת משרד">'+officeIcon('עריכת משרד','<path d="m4 16-1 5 5-1L20 8l-4-4L4 16zm9-9 4 4"></path>')+'</button><button type="button" class="danger" id="deleteOffice" title="מחיקת משרד">'+officeIcon('מחיקת משרד','<path d="M3 6h18M8 6V3h8v3m3 0-1 15H6L5 6m5 4v7m4-7v7"></path>')+'</button></div>':'')+'</div>'+
+   (office.notes?'<p>'+esc(office.notes)+'</p>':'')+
+   '<section><div class="tools"><h3>עמדות במשרד</h3>'+(admin?'<div class="formActions"><button type="button" data-edit="officeStation" aria-label="הוספת עמדה" title="הוספת עמדה">'+
+    officeIcon('הוספת עמדה',equipmentArt.screen+'<path d="M19 3v6m-3-3h6"/>')+'</button>'+
+    '<button type="button" id="addOfficePrintDevice" aria-label="הוספת מדפסת או סורק" title="הוספת מדפסת או סורק">'+
+    officeIcon('הוספת מדפסת או סורק',printArt.printer)+'</button></div>':'')+'</div>'+
+   (admin&&unassigned.length?'<p class="muted">'+unassigned.length+' פריטי ציוד קיימים זמינים לשיוך בטופס העמדה.</p>':'')+
+   (stationCards.length?'<div class="stationList">'+stationCards.join('')+'</div>':'<div class="officeEmpty">'+officeIcon('עמדות במשרד',equipmentArt.screen)+'<p>המשרד מוכן למיפוי עמדות. ניתן להוסיף אותן בהמשך.</p></div>')+'</section>'+'<div id="officePrintDevices"></div>';
+ renderPrintDevices($('officePrintDevices'),office.printDevices??[],{scope:'office',office:office.id,officeName:office.name},admin);
+ $('backToUnit').onclick=()=>{selectedOffice=undefined;draw();};
+ if(admin)$('addOfficePrintDevice').onclick=()=>openPrintEditor({scope:'office',office:office.id,...(canAddCentral?{unit:selectedUnit,floor:selectedFloor}:{})});
+ if(admin)$('deleteOffice').onclick=()=>{
+  openEditor('officeDelete','מחיקת משרד','<p>למחוק את <b>'+esc(office.name)+
+   '</b> ואת כל העמדות, הרשתות והציוד הרשומים בו? המחיקה היא לצמיתות.</p>','מחיקת משרד');
+  editorContext={office:office.id};
+ };
+ detail.querySelectorAll('[data-edit]').forEach(button=>button.onclick=()=>openOfficeEditor(button.dataset.edit,office,button.dataset.entry));
+}
+function openOfficeEditor(kind,office,entryId){
+ if(kind==='officeStation')return openStationEditor(office,entryId);
+ if(!office || selectedLocation==='washington'){
+  const title=office?'עריכת משרד':selectedUnit?'הוספת משרד · '+selectedUnit:'הוספת משרד · וושינגטון';
+  openEditor('office',title,
+   '<label>שם המשרד<input name="name" maxlength="100" required value="'+esc(office?.name)+'"></label>'+
+   '<label>הערות<textarea name="notes" rows="3" maxlength="500">'+esc(office?.notes)+'</textarea></label>','שמירה');
+  editorContext={office:office?.id,floor:selectedFloor,unit:selectedUnit,siteLocation:selectedLocation};
+  return;
+ }
+ const floor=office.floor??selectedFloor;
+ openEditor('office',office?'עריכת משרד':'הוספת משרד',
+  '<label>שם המשרד או המיקום<input name="name" maxlength="100" required value="'+esc(office?.name)+'"></label>'+
+  '<label>סיווג<select name="recordKind"><option value="office">משרד עם עמדות וציוד אישי</option><option value="print-location">מיקום של מדפסות משותפות</option></select></label>'+
+  '<p class="muted">בסיווג כמיקום משותף, המדפסות ישויכו ליחידה עם שם המיקום. עמדות נשארות בתוך משרדים.</p>'+
+  '<label>קומה<select name="floor">'+['10','11','12',''].map(f=>
+   '<option value="'+f+'"'+(f===floor?' selected':'')+'>'+floorLabels[f]+'</option>').join('')+'</select></label>'+
+  '<label>יחידה<select name="unit"></select></label>'+
+  '<label>הערות<textarea name="notes" rows="3" maxlength="500">'+esc(office?.notes)+'</textarea></label>','שמירה');
+ editorContext={office:office?.id,expectedPrintIds:(office?.printDevices??[]).map(device=>device.id)};
+ const form=$('editor');
+ const updateUnits=selected=>{
+  const units=state.officeUnits[form.floor.value]??[];
+  form.unit.innerHTML='<option value="">ללא שיוך ליחידה</option>'+options(units,selected);
+ };
+ updateUnits(office?.unit??selectedUnit);
+ form.floor.onchange=()=>updateUnits();
+}
+
+const screenModels=['HP 31.5 אינץ׳','HP E223','HP E273Q','HP LA2206X'];
+const kvmTypes=['מאובטח','לא מאובטח'];
+function openStationEditor(office,entryId){
+ const station=(office.stations??[]).find(s=>s.id===entryId);
+ const checkbox=(name,label,checked,value='on',labelMarkup=esc(label))=>'<label class="stationCheck"><input type="checkbox" name="'+name+
+  '" value="'+esc(value)+'"'+(checked?' checked':'')+'>'+labelMarkup+'</label>';
+ const legacyModels=[...new Set((station?.screenType??'').split(',').map(model=>model.trim()).filter(Boolean))];
+ const previousCounts=station?.screenModelCounts??legacyModels.map(model=>({model,
+  count:legacyModels.length===1&&station.screenCount>0?station.screenCount:1}));
+ const screenChoices=[...new Set([...screenModels,...previousCounts.map(entry=>entry.model)])];
+ const screens=screenChoices.map((model,index)=>{
+  const count=previousCounts.find(entry=>entry.model===model)?.count;
+  return '<div class="screenChoice">'+checkbox('screenModels',model,count!=null,model)+
+   '<label'+(count==null?' hidden':'')+'>כמות<input type="number" min="1" max="1000" step="1" name="screenQuantity'+index+
+   '" aria-label="'+esc('כמות '+model)+'" value="'+esc(count??1)+'"'+(count==null?' disabled':' required')+'></label></div>';
+ }).join('');
+ const currentKvm=station?.kvmType??'';
+ const phones=phoneTypes.map(([key,label,path])=>checkbox(key,label,station?.[key],'on',phoneLabel(label,path))).join('');
+ const networks=[...networkColors.keys()].map((type,index)=>{
+  const network=station?.networks?.find(n=>n.type===type);
+  return '<div class="networkOption">'+checkbox('networkTypes',type,!!network,type)+
+   '<div class="networkFields"'+(network?'':' hidden')+'>'+
+   (countedNetworks.has(type)?'<label>כמות<input type="number" min="1" step="1" name="networkCount'+index+
+    '" value="'+esc(network?.count??1)+'"'+(network?' required':' disabled')+'></label>':'')+
+   checkbox('camera'+index,'יש מצלמה',network?.camera??station?.camera)+
+   checkbox('speaker'+index,'יש רמקול',network?.speaker??station?.speaker)+
+   '<label>הערות רשת<input name="networkNotes'+index+'" maxlength="500" value="'+esc(network?.notes)+'"></label></div></div>';
+ }).join('');
+ const devices=(office.devices??[]).filter(d=>!(office.stations??[]).some(s=>s!==station&&s.deviceIds?.includes(d.id)))
+  .map(d=>checkbox('deviceIds',[d.name,d.model,d.location,d.serial].filter(Boolean).join(' · '),station?.deviceIds?.includes(d.id),d.id)).join('');
+ openEditor('officeStation',station?'עריכת עמדה':'הוספת עמדה',
+  '<label>שם משתמש<input name="name" maxlength="100" required value="'+esc(station?.name)+'"></label>'+
+  '<fieldset><legend>רשתות בעמדה</legend>'+networks+'</fieldset>'+
+  '<fieldset><legend>טלפונייה</legend>'+phones+'</fieldset>'+
+  '<fieldset><legend>נתונים נוספים</legend>'+
+  '<fieldset><legend>דגמי מסכים</legend>'+screens+'</fieldset>'+
+  checkbox('hasKvm','KVM',station?.hasKvm)+
+  '<label id="kvmTypeField"'+(station?.hasKvm?'':' hidden')+'>סוג KVM<select name="kvmType"><option value="">בחרו סוג</option>'+options(kvmTypes,currentKvm)+'</select></label></fieldset>'+
+  (devices?'<fieldset><legend>שיוך ציוד קיים לעמדה</legend>'+devices+'</fieldset>':'')+
+  '<label>הערות<textarea name="notes" rows="3" maxlength="500">'+esc(station?.notes)+'</textarea></label>'+
+  (station?'<button class="danger" type="button" id="deleteStation">מחיקת עמדה</button>':''),'שמירה');
+ editorContext={office:office.id,entry:entryId,existingNetworks:station?.networks??[],screenChoices,previousCounts};
+ $('editor').querySelectorAll('[name=screenModels]').forEach(input=>{
+  input.onchange=()=>{
+   const quantity=input.closest('.screenChoice').querySelector('input[type=number]');
+   quantity.disabled=!input.checked;
+   quantity.required=input.checked;
+   quantity.closest('label').hidden=!input.checked;
+   if(input.checked&&!quantity.value)quantity.value='1';
+  };
+ });
+ $('editor').elements.hasKvm.onchange=e=>{$('kvmTypeField').hidden=!e.target.checked;};
+ $('editor').querySelectorAll('[name=networkTypes]').forEach(input=>{
+  input.onchange=()=>{
+   const fields=input.closest('.networkOption').querySelector('.networkFields');
+   fields.hidden=!input.checked;
+   const count=fields.querySelector('input[type=number]');
+   if(count){count.disabled=!input.checked;count.required=input.checked;}
+  };
+ });
+ if(station)$('deleteStation').onclick=()=>{
+  openEditor('officeStation','מחיקת עמדה','<p>למחוק את '+esc(station.name)+'?</p>','מחיקת עמדה');
+  editorContext={office:office.id,entry:entryId,remove:true};
+ };
+}
+
+const historyActions={officeLocationConverted:'סיווג מדפסות למיקום משותף',officeAdded:'הוספת משרד',officeEdited:'עריכת משרד',officeDeleted:'מחיקת משרד',
+ stationAdded:'הוספת עמדה',stationEdited:'עריכת עמדה',stationDeleted:'מחיקת עמדה',printAdded:'הוספת ציוד הדפסה',printEdited:'עריכת ציוד הדפסה',printDeleted:'מחיקת ציוד הדפסה'};
+const historyDay=new Intl.DateTimeFormat('sv-SE',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'});
+const historyTime=new Intl.DateTimeFormat('he-IL',{timeZone:'America/New_York',dateStyle:'short',timeStyle:'short'});
+let historyEntries=[];
+let historyRequest=0;
+function renderHistory(){
+ const from=$('historyFrom').value, to=$('historyTo').value;
+ const results=$('historyResults');
+ if(from&&to&&from>to){results.textContent='תאריך הסיום צריך להיות אחרי תאריך ההתחלה או באותו יום.';return;}
+ const entries=historyEntries.filter(entry=>{
+  const day=historyDay.format(new Date(entry.time));
+  return (!from||day>=from)&&(!to||day<=to);
+ });
+ results.innerHTML=entries.length?'<ul class="historyEntries">'+entries.map(entry=>
+  '<li><div><strong>'+esc(historyActions[entry.operation])+'</strong>'+
+  '<div>'+esc([entry.siteLocation==='washington'?'וושינגטון':'ניו יורק',entry.unit,entry.office,entry.station].filter(Boolean).join(' · '))+'</div></div>'+
+  '<div class="muted"><time datetime="'+esc(entry.time)+'">'+esc(historyTime.format(new Date(entry.time)))+'</time> · '+esc(entry.by)+'</div></li>').join('')+
+  '</ul>':'<p class="empty">אין שינויים להצגה בטווח שנבחר.</p>';
+}
+const cityLabels={nyc:'ניו יורק',washington:'וושינגטון'};
+const chartColors=['#1681ac','#4566b4','#99612b','#6a4c98','#29496f'];
+function summarize(offices){
+ const stations=offices.flatMap(office=>office.stations??[]);
+ const networkCounts=new Map();
+ const equipment=[['מצלמה','camera'],['רמקול','speaker'],...phoneTypes.map(([key,label])=>[label,key]),['KVM','hasKvm']].map(([label,key])=>[label,stations.filter(station=>{
+   if(key==='camera'||key==='speaker')return (station.networks??[]).some(network=>network[key]??station[key]);
+   return station[key]===true;
+  }).length]);
+ for(const station of stations){
+  for(const type of new Set((station.networks??[]).map(network=>network.type).filter(Boolean)))
+   networkCounts.set(type,(networkCounts.get(type)??0)+1);
+ }
+ const recordedScreens=stations.filter(station=>Number.isSafeInteger(station.screenCount)&&station.screenCount>=0);
+ return {offices:offices.length,stations:stations.length,equipment,networks:[...networkCounts.entries()].sort((a,b)=>b[1]-a[1]),
+  screenStations:recordedScreens.length,screens:recordedScreens.reduce((total,station)=>total+station.screenCount,0)};
+}
+function bars(rows,max){
+ if(!max)return '<p class="muted">אין עמדות להצגה.</p>';
+ return '<ul class="chartRows">'+rows.map(([name,count])=>'<li><div><span>'+esc(name)+'</span><strong>'+count+'</strong></div>'+
+  '<div class="barTrack" aria-hidden="true"><span style="width:'+(100*count/max)+'%"></span></div></li>').join('')+'</ul>';
+}
+function donut(rows){
+ const total=rows.reduce((sum,[,count])=>sum+count,0);
+ if(!total)return '<p class="muted">אין נתונים להצגה.</p>';
+ let offset=0;
+ const slices=rows.map(([,count],index)=>{
+  const start=offset;
+  offset+=count/total*100;
+  return chartColors[index%chartColors.length]+' '+start+'% '+offset+'%';
+ });
+ return '<div class="donutLayout"><div class="donut" aria-hidden="true" style="background:conic-gradient('+slices.join(',')+')"><b>'+total+'</b></div>'+
+  '<ul class="chartLegend">'+rows.map(([label,count],index)=>'<li><span class="chartKey" aria-hidden="true" style="background:'+
+  chartColors[index%chartColors.length]+'"></span>'+esc(label)+' <strong>'+count+' <small>('+Math.round(100*count/total)+'%)</small></strong></li>').join('')+'</ul></div>';
+}
+function cityCounts(offices){
+ return Object.entries(cityLabels).map(([key,label])=>[label,offices.filter(office=>(office.siteLocation??'nyc')===key)]);
+}
+function renderStats(){
+ const city=$('statsLocation').value;
+ const offices=state.offices.filter(office=>!city||(office.siteLocation??'nyc')===city);
+ const data=summarize(offices);
+ const metrics=[['משרדים',data.offices],['עמדות',data.stations],['מסכים שתועדו',data.screenStations?data.screens:'—']];
+ const team=state.teamSummary;
+ const inventoryChart=!city&&team?'<article class="statsChart"><h3>סוגי פריטים במחסן</h3>'+
+  donut([['ציוד במעקב',team.assets],['פריטים מתכלים',team.supplies]])+'</article>':'';
+ $('statsResults').innerHTML='<div class="statsMetrics">'+metrics.map(([label,value])=>
+  '<div><strong>'+value+'</strong><span>'+label+'</span></div>').join('')+'</div>'+
+  '<div class="statsGrid"><article class="statsChart"><h3>עמדות לפי מיקום</h3>'+
+  donut(cityCounts(offices).map(([label,items])=>[label,summarize(items).stations]).filter(([,count])=>count>0))+'</article>'+
+  '<article class="statsChart"><h3>התפלגות שיוכי רשת</h3><p class="muted">עמדה יכולה להיספר ביותר מרשת אחת.</p>'+donut(data.networks)+'</article>'+
+  '<article class="statsChart"><h3>ציוד וטלפונים לפי עמדה</h3>'+bars(data.equipment,data.stations)+'</article>'+
+  '<article class="statsChart"><h3>תיעוד כמות מסכים</h3>'+donut([['כמות מתועדת',data.screenStations],['כמות חסרה',data.stations-data.screenStations]])+'</article>'+inventoryChart+'</div>';
+}
+const homeDateFormat=new Intl.DateTimeFormat('he-IL',{timeZone:'America/New_York',
+ weekday:'long',month:'long',day:'numeric',year:'numeric'});
+function renderTeamCards(){
+ const summary=state.teamSummary;
+ const slots=summary?.slots??[];
+ const statusLabels={done:'בוצע',missed:'לא בוצע',pending:'ממתין'};
+ $('homeRounds').innerHTML=slots.length?'<ul class="homeSlots">'+slots.map(slot=>
+  '<li><time dir="ltr">'+esc(slot.slot)+'</time><strong>'+esc(slot.name||'טרם שובץ')+'</strong>'+
+  '<span class="slotStatus '+(slot.status==='done'?'slotDone':'')+'">'+esc(statusLabels[slot.status]??statusLabels.pending)+'</span></li>').join('')+'</ul>':
+  '<p class="muted">אין סבב מתוכנן להיום.</p>';
+ if(!summary){
+  $('homeWarehouse').innerHTML='<p class="muted">נתוני המחסן אינם זמינים כרגע.</p>';
+  return;
+ }
+ const cards=[
+  ['מלאי וציוד',summary.assets+summary.supplies,'סוגי פריטים',summary.reorder+' לחידוש','/warehouse'],
+  ['יומן תנועות',summary.moves,'תנועות מתועדות',summary.lastMove||'','/warehouse?view=journal'],
+  ['גריטת ציוד',summary.scrap,'פריטים בהמתנה','','/warehouse?view=scrap']
+ ];
+ if(summary.users!==undefined)cards.push(['ניהול משתמשים',summary.users,'חשבונות צוות','','/warehouse?view=users']);
+ $('homeWarehouse').innerHTML=cards.map(([label,count,unit,detail,href])=>
+  '<a class="homeShortcut" href="'+href+'"><span class="shortcutTitle">'+esc(label)+'</span><strong>'+count+'</strong>'+
+  '<span>'+esc(unit)+'</span>'+(detail?'<small>'+esc(detail)+'</small>':'')+'</a>').join('');
+}
+function renderHome(){
+ const now=new Date();
+ $('homeDate').dateTime=historyDay.format(now);
+ $('homeDate').textContent=homeDateFormat.format(now);
+ renderTeamCards();
+ const data=summarize(state.offices);
+ const cities=cityCounts(state.offices).map(([label,items])=>[label,items.length,summarize(items).stations]);
+ $('homeMapping').innerHTML='<dl class="homeTotals"><div><dt>עמדות</dt><dd>'+data.stations+'</dd></div>'+
+  '<div><dt>משרדים</dt><dd>'+data.offices+'</dd></div></dl>'+
+  '<div class="mapCities">'+cities.map(([label,offices,stations])=>
+   '<div><strong>'+esc(label)+'</strong><span>'+offices+' משרדים · '+stations+' עמדות</span></div>').join('')+'</div>';
+ $('homeStats').innerHTML=donut(cities.map(([label,,stations])=>[label,stations]));
+}
+function renderHistoryPreview(){
+ $('homeHistory').innerHTML=historyEntries.length?'<ul class="homeHistoryList">'+historyEntries.slice(0,3).map(entry=>
+  '<li><strong>'+esc(historyActions[entry.operation])+'</strong> · '+esc(entry.station||entry.office)+
+  '<small>'+esc(historyTime.format(new Date(entry.time)))+'</small></li>').join('')+'</ul>':
+  '<p class="muted">עוד אין שינויים מתועדים.</p>';
+}
+async function showMappingView(){
+ if(!state.user||state.user.mustChangePassword)return;
+ const request=++historyRequest;
+ const hash=location.hash.slice(1);
+ const page=hash==='mapping'?'panel':['stats','history'].includes(hash)?hash:'home';
+ for(const id of ['home','panel','stats','history'])$(id).hidden=id!==page;
+ $('homeNav').hidden=page==='home';
+ const section=page==='home'?'home':'mapping';
+ $('mappingTabs').hidden=page==='home';
+ $('mappingHero').hidden=page==='home';
+ $('mappingTabs').querySelectorAll('[data-mapping-tab]').forEach(link=>{
+  if(link.dataset.mappingTab===page)link.setAttribute('aria-current','page');
+  else link.removeAttribute('aria-current');
+ });
+ document.querySelectorAll('.siteNav [data-section]').forEach(link=>{
+  if(link.hasAttribute('data-admin-only'))link.hidden=state.user.role!=='admin';
+  if(link.dataset.section===section)link.setAttribute('aria-current','page');
+  else link.removeAttribute('aria-current');
+ });
+ if(page==='panel'){draw();return;}
+ if(page==='stats'){renderStats();return;}
+ if(page==='home')renderHome();
+ const results=$(page==='home'?'homeHistory':'historyResults');
+ results.textContent='טוען היסטוריית מיפוי…';
+ try{
+  const data=await api('mappingHistory');
+  if(request!==historyRequest||!state.user)return;
+  historyEntries=data.entries;
+  if(page==='home')renderHistoryPreview();
+  else renderHistory();
+ }catch(error){if(request===historyRequest)results.textContent=error.message;}
+}
+$('statsLocation').onchange=renderStats;
+window.addEventListener('hashchange',showMappingView);
+$('historyFilters').onsubmit=event=>event.preventDefault();
+$('historyFilters').onchange=renderHistory;
+$('clearHistoryDates').onclick=()=>{
+ $('historyFilters').reset();
+ renderHistory();
+};
+
+async function refresh(){
+ state=await api('state');
+ $('auth').hidden=!!state.user;
+ $('passwordChange').hidden=!state.user?.mustChangePassword;
+ document.querySelector('.siteNav').hidden=!state.user||!!state.user.mustChangePassword;
+ $('app').hidden=!state.user||!!state.user.mustChangePassword;
+ if(state.user?.mustChangePassword){historyRequest++;$('identity').hidden=false;$('who').textContent=state.user.name;$('homeNav').hidden=true;$('accountAvatar').innerHTML=avatar(state.user.name);return;}
+ $('identity').hidden=!state.user;
+ if(!state.user){historyRequest++;historyEntries=[];$('historyResults').replaceChildren();$('homeHistory').replaceChildren();$('accountAvatar').replaceChildren();return;}
+ $('who').textContent=state.user.name;
+ $('accountAvatar').innerHTML=avatar(state.user.name,state.user.username);
+ await showMappingView();
+}
+function draw(){
+ renderOffices($('panel'));
+}
+async function submit(form,action,body){
+ const button=form.querySelector('button:not([type=button])');
+ if(button.disabled)return;
+ button.disabled=true;
+ const error=form.querySelector('.error');
+ error.textContent='';
+ try{
+  await api(action,body);
+  if(action==='office'){selectedFloor=body.floor;selectedUnit=body.unit;selectedOffice=body.office;}
+  await refresh();
+  if(form===$('editor'))$('modal').close();
+  else form.reset();
+ }catch(e){error.textContent=e.message;}
+ finally{button.disabled=false;}
+}
+$('passwordChangeForm').onsubmit=e=>{e.preventDefault();submit(e.currentTarget,'changePassword',formData(e.currentTarget));};
+$('authForm').onsubmit=e=>{e.preventDefault();submit(e.currentTarget,'login',formData(e.currentTarget));};
+$('editor').onsubmit=e=>{
+ e.preventDefault();
+ const form=e.currentTarget;
+ const data=new FormData(form);
+ const {existingNetworks=[],screenChoices=[],previousCounts=[],...context}=editorContext;
+ const body={...Object.fromEntries(data),...context};
+ if(mode==='officeStation'&&!body.remove){
+  for(const key of [...phoneTypes.map(([key])=>key),'hasKvm'])body[key]=data.has(key);
+  const selectedModels=new Set(data.getAll('screenModels'));
+  const counts=screenChoices.flatMap((model,index)=>selectedModels.has(model)?
+   [{model,count:Number(data.get('screenQuantity'+index))}]:[]);
+  if(counts.length!==previousCounts.length||counts.some(({model,count})=>
+   previousCounts.find(entry=>entry.model===model)?.count!==count))body.screenModelCounts=counts;
+  delete body.screenModels;
+  screenChoices.forEach((_,index)=>delete body['screenQuantity'+index]);
+  body.deviceIds=data.getAll('deviceIds');
+  const selected=data.getAll('networkTypes');
+  body.networks=[...networkColors.keys()].flatMap((type,index)=>{
+   if(!selected.includes(type))return [];
+   const previous=existingNetworks.find(network=>network.type===type);
+   return [{type,count:countedNetworks.has(type)?Number(data.get('networkCount'+index)):undefined,computerName:previous?.computerName??previous?.computers?.[0]??'',mac:previous?.mac??'',
+    camera:data.has('camera'+index),speaker:data.has('speaker'+index),notes:data.get('networkNotes'+index)}];
+  });
+ }
+ submit(form,mode,body);
+};
+$('logout').onclick=async()=>{try{await api('logout',{});$('profileMenu').open=false;$('panel').replaceChildren();await refresh();}catch(e){$('notice').textContent=e.message;}};
+__PURCHASING_URLS__
+refresh().catch(e=>$('notice').textContent=e.message).finally(finishSiteLoading);
+</script></body></html>

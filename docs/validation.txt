@@ -1,0 +1,5 @@
+Source commit: 47753bf8fa8d9b280757e0e1757583f6067a4c30
+59 tracked files verified; only setup.js differs intentionally.
+Schema executed successfully against in-memory SQLite; both table column sets verified.
+Node v24.24.0; build succeeded, Worker syntax passed; 52/52 tests passed.
+No production write/deployment performed.

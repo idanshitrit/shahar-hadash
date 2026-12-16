@@ -1,0 +1,97 @@
+#app{display:block}
+.siteNav{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-start;gap:.2rem;margin:0;padding:0;min-width:0}
+.siteNav a{display:block;padding:.45rem .6rem;color:#21384d;border:1px solid transparent;border-radius:7px;text-decoration:none;font-size:.93rem;white-space:nowrap}
+.siteNav a:hover{background:#f0f3f8}
+.siteNav a[aria-current="page"]{color:#174d91;background:#e5ebf4;border-color:#c5d3e6;font-weight:700}
+.siteContent{min-width:0}
+body>header>.identity{margin-inline-start:auto}
+@media(max-width:650px){
+ body>header{flex-wrap:wrap}
+ body>header>.siteNav{order:3;width:100%;flex-wrap:nowrap;overflow-x:auto}
+}
+.sectionTabs{display:flex;flex-wrap:wrap;gap:.3rem;margin:0 0 .85rem;padding:.3rem;border:1px solid var(--edge);border-radius:10px;background:#edf3f7}
+.sectionTabs a{display:block;padding:.5rem .75rem;color:#21384d;border:1px solid transparent;border-radius:7px;text-decoration:none}
+.sectionTabs a:hover{background:#f7fafc}
+.sectionTabs a[aria-current="page"]{background:white;border-color:#cfdee7;color:#174d91;font-weight:700}
+body>header{padding:.32rem max(2vw,.75rem);gap:.65rem;min-height:48px}
+.siteEmblem{width:36px;height:36px;display:block}
+.siteEmblemLink{margin-inline-start:auto;flex:none}
+body>header>.identity:not([hidden])+.siteEmblemLink{margin-inline-start:0}
+body>header .identity button{padding:.42rem .65rem}
+.siteLoading{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:#f4f8fa;opacity:1;transition:opacity .24s ease}
+.loadingBrand{position:relative;max-width:92vw}
+.loadingLayer{display:flex;align-items:center;gap:clamp(.5rem,3vw,1.4rem);color:#91a5b1}
+.loadingLayer strong{font-size:clamp(2.2rem,8vw,4.6rem);white-space:nowrap;line-height:1.2}
+.loadingLayer img{width:clamp(55px,15vw,95px);height:auto;object-fit:contain;filter:grayscale(1);opacity:.28;mix-blend-mode:multiply}
+.loadingColor{position:absolute;inset:0;color:#174d91;clip-path:inset(0 0 0 100%);animation:brandFill 1.25s cubic-bezier(.17,.7,.24,1) forwards}
+.loadingColor img{filter:none;opacity:1}
+.loadingComplete{opacity:0;pointer-events:none}
+.loadingComplete .loadingColor{animation:none;clip-path:inset(0)}
+@keyframes brandFill{to{clip-path:inset(0)}}
+.categoryHero{display:flex;flex-flow:row wrap;justify-content:space-between;align-items:center;gap:.6rem 1rem;margin:0 0 .85rem;padding:clamp(.85rem,2.5vw,1.4rem);color:#172b41;background:linear-gradient(112deg,#edf7fa,#f9fcff 76%);border:1px solid #d4e5ef;border-radius:13px}
+.categoryHero h1{margin:0;font-size:clamp(1.55rem,3vw,2.25rem);line-height:1.2}
+
+label:has(> :is(input,select,textarea):required:not(:disabled)){
+  grid-template-columns:max-content minmax(0,1fr);
+  column-gap:.3em;
+}
+label:has(> :is(input,select,textarea):required:not(:disabled))::before{
+  content:"*" / "";
+  grid-area:1 / 2;
+  color:#c21d36;
+  font-weight:800;
+}
+label:has(> :is(input,select,textarea):required:not(:disabled)) > :is(input,select,textarea){
+  grid-column:1 / -1;
+}
+
+.categoryBanner.hasTeamPortrait{
+ display:grid;
+ grid-template-columns:minmax(0,1fr) min(54%,clamp(13rem,34vw,24rem));
+ gap:clamp(.5rem,1.4vw,.9rem);
+ min-height:clamp(5.4rem,10vw,7.25rem);
+ margin:0 0 .9rem;
+}
+.categoryBanner.hasTeamPortrait .categoryHero{
+ margin:0;
+ align-content:center;
+}
+.categoryBanner.hasTeamPortrait h1{font-size:clamp(1.55rem,3.5vw,2.55rem)}
+.teamPortraitCard{
+ display:block;
+ overflow:hidden;
+ min-width:0;
+ padding:0;
+ border:0;
+ border-radius:13px;
+ background:#d4e5ef;
+}
+.teamPortraitCard:hover{filter:none}
+.teamPortraitCard:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.teamPortraitCard img{
+ display:block;
+ width:100%;
+ height:auto;
+}
+#teamPortraitDialog{width:min(92vw,1150px);padding:.8rem}
+#teamPortraitDialog form{justify-content:end;margin-bottom:.65rem}
+#expandedTeamPortrait{display:block;width:100%;height:auto;max-height:75vh;object-fit:contain}
+@media(max-width:480px){
+ .categoryBanner.hasTeamPortrait{min-height:4rem}
+ .categoryBanner.hasTeamPortrait .categoryHero{padding:.55rem .7rem;gap:.25rem}
+ .categoryBanner.hasTeamPortrait h1{font-size:1.22rem}
+ .categoryBanner.hasTeamPortrait time{font-size:.75rem}
+}
+
+.slotDone{background:#dcfce7;color:#166534}
+
+.rememberLogin{display:flex;align-items:center;gap:.5rem;font-weight:500}
+.rememberLogin input{width:1.1rem;height:1.1rem;min-height:0;margin:0;accent-color:var(--accent)}
+.profileMenu{position:relative}
+.profileMenu summary{display:grid;place-items:center;list-style:none;cursor:pointer;border-radius:50%}
+.profileMenu summary::-webkit-details-marker{display:none}
+.profileMenu summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+body>header .profileMenu #accountAvatar{display:flex}
+.profileMenu .userNameCell > span:not(.userPortrait){display:none}
+body>header .profileMenu :is(.userPortrait,.avatarInitials){display:inline-grid}
+.profileMenuActions{position:absolute;z-index:5;inset-inline-end:0;top:calc(100% + .4rem);padding:.35rem;background:white;border:1px solid var(--edge);border-radius:.6rem;box-shadow:0 6px 18px #152c4122;white-space:nowrap}

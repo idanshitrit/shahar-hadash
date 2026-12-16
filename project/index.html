@@ -1,0 +1,950 @@
+<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/icon.svg"><meta name="theme-color" content="#10263c"><title>שחר חדש</title>
+<style>
+:root{font:16px Arial,sans-serif;color:#172739;background:#edf2f6;--navy:#10263c;--accent:#1458a3;--edge:#d8e3eb}*{box-sizing:border-box}body{margin:0}button,input,select{font:inherit}button{cursor:pointer;border:1px solid var(--edge);border-radius:9px;padding:.75rem 1rem;background:white;color:#1b3349}button:hover{filter:brightness(.96)}button:disabled{opacity:.55;cursor:default}.primary{background:var(--accent);color:white;border-color:var(--accent)}header{background:var(--navy);color:white;padding:1.1rem max(5vw,1rem);display:flex;align-items:center;justify-content:space-between;gap:1rem}.brand{display:flex;align-items:center;gap:.8rem}.mark{width:44px;height:44px;border-radius:12px;background:#a6c3e7;color:#12233a;display:grid;place-items:center}.mark svg{width:25px}.brand b{font-size:1.25rem}.brand small{display:block;margin-top:.2rem;color:#b9ccdc}.identity{display:flex;gap:.7rem;align-items:center}main{max-width:1240px;margin:auto;padding:2rem 1.25rem}.hero{border-radius:18px;padding:1.8rem 2rem;background:linear-gradient(115deg,#14485a,#142d47 75%);color:#fff;display:flex;justify-content:space-between;align-items:center;gap:1rem}.hero h1{font-size:clamp(1.8rem,4vw,2.8rem);margin:0 0 .5rem}.hero p{margin:0;color:#cbdce8}.hero button{background:#a6c3e7;border:none;color:#12233a;font-weight:bold}.voice{margin-top:1rem;background:#fafcff;border:1px solid #b5c4d8;border-radius:14px;padding:1rem 1.2rem;display:flex;justify-content:space-between;gap:1rem;align-items:center}.voice p{margin:.3rem 0 0;color:#415b6b}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:.75rem;margin:1rem 0}.metric,.panel{background:white;border:1px solid var(--edge);border-radius:14px}.metric{padding:.9rem 1rem}.metric strong{display:block;font-size:1.65rem;margin-top:.35rem}.panel{padding:1.1rem;margin-top:1rem}.panel h2{margin:.1rem 0 .65rem}nav,.tools,.formActions{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}nav{margin-top:1rem}nav button[aria-selected="true"]{background:#dce9f2;border-color:#9eb6c8;font-weight:bold}.tools{justify-content:space-between;margin-bottom:1rem}.table{overflow:auto}table{width:100%;border-collapse:collapse;text-align:right;white-space:nowrap}th,td{padding:.8rem;border-bottom:1px solid #e6edf2}th{background:#f0f5f8;color:#30485e;font-size:.9rem}.badge{display:inline-block;border-radius:6px;padding:.3rem .55rem;background:#e2e9f3;color:#072a5b;font-weight:bold}.warn{background:#ffedce;color:#7b4600}.bad{background:#fbe3e5;color:#94283a}.muted{color:#486070}.empty{padding:2.4rem 1rem;text-align:center;color:#486070}.auth{max-width:440px;margin:6vh auto}.auth p{line-height:1.5}form{display:grid;gap:.85rem}label{display:grid;gap:.3rem;font-weight:bold}input,select{padding:.7rem .75rem;border-radius:8px;border:1px solid #aabecf;min-width:0;width:100%;background:white;color:#172739}.tools input{max-width:320px}.error{color:#9a2032;margin:0;min-height:1em}.notice{min-height:1em;color:var(--accent)}dialog{border:none;border-radius:17px;padding:1.4rem;width:min(540px,94vw);max-height:90vh;color:inherit;box-shadow:0 15px 70px #0f263c45}dialog::backdrop{background:#0b1e32aa}dialog h2{margin:0 0 .8rem}.transcript{font-size:clamp(1.35rem,4vw,2.05rem);line-height:1.3;margin:.3rem 0 .8rem;padding:1rem;border-radius:12px;background:#e2e9f3;color:#12253e;overflow-wrap:anywhere}.cols{display:grid;grid-template-columns:1fr 1fr;gap:.75rem}[hidden]{display:none!important}@media(max-width:650px){main{padding:1rem .75rem}.hero{padding:1.2rem;align-items:flex-start;flex-direction:column}.voice{align-items:flex-start;flex-direction:column}.metric{padding:.65rem;font-size:.87rem}.identity span{display:none}.panel{padding:.75rem}}
+ 
+#botToggle{position:fixed;bottom:1rem;left:1rem;z-index:2;box-shadow:0 6px 20px #0005}
+#botBox{position:fixed;inset:auto auto 4.5rem 1rem;width:min(370px,calc(100vw - 2rem));z-index:2;box-shadow:0 6px 25px #0006}
+#botToggle{width:3.1rem;height:3.1rem;padding:0;border-radius:50%;font-size:1.3rem}
+#botHistory{display:grid;gap:.5rem;max-height:min(45vh,22rem);overflow:auto;margin-bottom:.75rem}
+#botHistory:empty{display:none}
+#botHistory p{line-height:1.45;margin:0;padding:.55rem .75rem;border-radius:9px;overflow-wrap:anywhere;background:#edf2f6}
+#botHistory .chatRequest{justify-self:start;background:#e2e9f3}
+#botForm{grid-template-columns:minmax(0,1fr) auto;gap:.4rem}
+#app{padding-bottom:3.4rem}
+.roundCell{display:grid;gap:.45rem;justify-items:start}
+.roundActions{display:flex;gap:.35rem;flex-wrap:wrap}
+.roundActions button{padding:.5rem .7rem;min-height:44px}
+.roundStatusActions{display:flex;flex-wrap:wrap;gap:.5rem}
+.roundStatusActions button{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;white-space:nowrap}
+.roundStatusActions [data-status="done"]{color:#166534;border-color:#86c99d;background:#f0fdf4}
+.roundStatusActions [data-status="missed"]{color:#9f253b;border-color:#e4a5af;background:#fff4f5}
+.roundActionHint{margin:0;color:#486070;font-size:.875rem;font-weight:400;white-space:normal;max-width:24rem}
+.roundPending{background:#edf2f6;color:#486070}
+.roundSwap{color:var(--accent);font-weight:bold}
+.roundWeek{display:block;margin:.25rem 0}
+.officeLayout{display:grid;grid-template-columns:minmax(10rem,15rem) minmax(0,1fr);gap:1.25rem}
+.officeList{display:grid;gap:.4rem;align-content:start}
+.officeList button{text-align:right;overflow-wrap:anywhere}
+.officeList button[aria-current="true"]{background:#dce9f2;border-color:#9eb6c8;font-weight:bold}
+.floorTabs{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:1rem}
+.floorTabs [aria-pressed="true"]{background:#dce9f2;border-color:#9eb6c8;font-weight:bold}
+.network-adsl{background:#fceaca;color:#754400}
+.network-green{background:#cde5ff;color:#173f78}
+.network-clean{background:#e1f3ff;color:#185472}
+.network-managed{background:#e1eaff;color:#274878}
+.network-admin{background:#1d4ed8;color:#fff}
+.officeDetail section{margin-top:1.4rem}
+.officeDetail h3{margin:.3rem 0}
+.officeDetail p,.officeDetail td{white-space:normal;overflow-wrap:anywhere}
+.officeDetail td button{white-space:nowrap}
+textarea{display:block;width:100%;font:inherit;padding:.7rem;border:1px solid #aabecf;border-radius:8px;resize:vertical}
+@media(max-width:650px){.officeLayout{grid-template-columns:1fr}.officeList{max-height:12rem;overflow:auto}}
+
+:root{--navy:#172b41;--accent:#1458a3;--edge:#dce5ee;color:#14283c;background:#f1f5f9;font-family:system-ui,Arial,sans-serif}
+body{min-height:100vh;background:radial-gradient(ellipse at top right,#e7f2f6,transparent 55%),#f1f5f9}
+header{background:#fbfdff;color:var(--navy);border-bottom:1px solid var(--edge);padding:.85rem max(2vw,1rem)}
+.brand small{color:#4c6176}
+.mark{width:42px;height:42px;background:#e0e8f3;color:#1458a3;border:1px solid #c8d5e6}
+main{max-width:1440px;padding:1.5rem clamp(.85rem,2.5vw,2rem)}
+#app{display:grid;grid-template-columns:minmax(11rem,13rem) minmax(0,1fr);gap:1.2rem;align-items:start}
+.workspace{min-width:0}
+button.danger{color:#94283a;border-color:#edc9cf;background:#fff7f8}
+.appNav{position:sticky;top:1rem;display:grid;gap:.25rem;align-content:start;margin:0;padding:.55rem;background:#fbfdff;border:1px solid var(--edge);border-radius:12px;box-shadow:0 6px 20px #17365208}
+.appNav button{text-align:start;border-color:transparent;background:transparent;border-radius:7px;font-weight:600}
+.appNav button[aria-selected="true"]{color:#174d91;background:#e5ebf4;border:1px solid #c5d3e6;border-inline-start:3px solid var(--accent)}
+.workspace #panel{margin-top:0}
+#warehouseLead{margin-bottom:1rem}
+.hero{color:#14283c;background:linear-gradient(112deg,#edf7fa,#f9fcff 76%);border:1px solid #d4e5ef;border-radius:13px;padding:clamp(1rem,3vw,1.8rem)}
+.hero h1{font-size:clamp(1.55rem,3vw,2.25rem)}
+.hero p{color:#4c6176}
+.hero button{background:var(--accent);color:#fff}
+.panel,.metric{border-radius:12px;box-shadow:0 6px 20px #17365208}
+.panel{padding:clamp(.8rem,2vw,1.4rem)}
+.metric{border-top:2px solid #c9d5e5}
+.metric strong{font-variant-numeric:tabular-nums;color:#193a51}
+.voice{border-radius:10px;background:#f8fcfd;border-color:#d7dfeb}
+.warehouseNav{gap:.25rem;padding:.3rem;background:#e7eef5;border-radius:9px;width:fit-content;max-width:100%}
+.warehouseNav button{background:transparent;border-color:transparent;padding:.55rem .85rem}
+.warehouseNav button[aria-selected="true"]{background:#fff;border-color:#d7e2ec;color:#183d54;box-shadow:0 2px 5px #19395410}
+.table{border:1px solid var(--edge);border-radius:9px}
+th{background:#f0f5fa;color:#3d566d}
+tbody tr:nth-child(even) td{background:#fbfdff}
+tbody tr:hover td{background:#f1f8fb}
+tbody tr:last-child td,tbody tr:last-child th{border-bottom:0}
+.officeList{border-inline-end:1px solid var(--edge);padding-inline-end:.7rem}
+.officeList button[aria-current="true"],.floorTabs [aria-pressed="true"]{background:#e5ebf4;color:#174d91;border-color:#c5d3e6}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #1458a3;outline-offset:2px}
+@media(max-width:780px){
+ #app{grid-template-columns:minmax(0,1fr);gap:.8rem}
+ .appNav{position:static;display:flex;flex-wrap:nowrap;overflow:auto}
+ .appNav button{white-space:nowrap;flex:0 0 auto}
+ .appNav button[aria-selected="true"]{border-inline-start:1px solid #c5d3e6;border-bottom:2px solid var(--accent)}
+}
+@media(max-width:650px){.officeList{border-inline-end:0;padding-inline-end:0}}
+.homeLink{display:inline-flex;padding:.6rem .75rem;border-radius:8px;background:#e5ebf4;color:#174d91;text-decoration:none;font-weight:700}
+.homeLink:hover{background:#d1dceb}
+.userNameCell{display:flex;align-items:center;gap:.55rem}
+.userPortrait{display:inline-grid;place-items:center;width:36px;height:36px;flex:none;border-radius:50%;object-fit:cover;background:#e0e8f3;color:#203757;font-weight:700}
+.roundMobileTime{display:none}
+@media(max-width:700px){
+ .roundSchedule .table{border:0;overflow:visible}
+ .roundSchedule table,.roundSchedule tbody{display:block;width:100%;white-space:normal}
+ .roundSchedule thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .roundSchedule tbody tr{display:grid;min-width:0;margin-bottom:.75rem;border:1px solid var(--edge);border-radius:11px;overflow:hidden;background:#fff}
+ .roundSchedule th,.roundSchedule td{display:block;min-width:0;padding:.65rem .75rem;overflow-wrap:anywhere}
+ .roundSchedule .roundEmpty{display:none}
+ .roundMobileTime{display:block;color:#486070;font-size:.86rem;font-weight:700}
+ .roundSchedule .roundCell{justify-items:stretch}
+ .roundSchedule .roundActions{width:100%}
+ .roundSchedule .roundStatusActions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%}
+ .roundSchedule .roundStatusActions button{width:100%;min-height:44px;padding:.65rem .5rem}
+ .roundSchedule .roundActionHint{max-width:none}
+ #panel .tools>.formActions{max-width:100%}
+}
+.countEditor{padding:.35rem .65rem;min-width:2.5rem;font-weight:700}
+.countEditor.stockGood,.supplyStock.stockGood{color:#166534;background:#dcfce7;border-color:#86efac}
+.countEditor.stockWarn,.supplyStock.stockWarn{color:#92400e;background:#ffedd5;border-color:#fdba74}
+.countEditor.stockBad,.supplyStock.stockBad{color:#991b1b;background:#fee2e2;border-color:#fca5a5}
+.inventoryCompatibility{white-space:normal;max-width:25rem}
+.inventoryCompatibility summary{cursor:pointer;line-height:1.5}
+.inventoryCompatibility summary small{display:block;margin-inline-start:1rem;color:var(--accent)}
+.inventoryCompatibility ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.25rem .6rem;list-style:none;margin:.5rem 0;padding:0;font-size:.875rem}
+.inventoryCompatibility p{margin:.5rem 0}
+.shelfLocations{display:flex;flex-wrap:wrap;gap:.35rem;padding:.15rem;border:0;background:transparent;max-width:18rem;white-space:normal}
+.shelfTag{display:inline-block;padding:.3rem .5rem;border:1px solid #cfdee9;border-radius:6px;background:#f0f6fc;color:#234a74;font-weight:600}
+.inventoryFilters{display:flex;flex-wrap:wrap;gap:.5rem;max-width:100%}
+.inventoryFilters select{width:auto;max-width:100%}
+.warehouseActions{display:flex;align-items:center;gap:.5rem}
+.warehouseActions button{display:grid;place-items:center;width:44px;height:44px;padding:.55rem}
+.warehouseActions svg{width:22px;height:22px}
+.warehouseActions button[aria-pressed=true]{background:#e5ebf4;color:#174d91;border-color:#93a9c7}
+#voiceMessage{margin:.35rem 0 .75rem}
+#rows th:last-child,#rows td:last-child{width:1%;padding-inline:.45rem;white-space:nowrap;text-align:center}
+.inventoryRowActions{display:flex;justify-content:flex-end;gap:.25rem}
+.inventoryAction{display:grid;place-items:center;width:34px;height:34px;padding:.2rem}
+@media(pointer:coarse){.inventoryAction{width:40px;height:40px}}
+__PRINTER_SUPPLIES_CSS__
+__WAREHOUSE_ORDERS_CSS__
+__PURCHASING_CSS__
+</style><style>__SITE_NAVIGATION_CSS__
+__EQUIPMENT_CSS__
+__AMAZON_PURCHASES_CSS__
+__MULTI_FILTER_CSS__
+</style></head><body>
+<header>__SITE_NAVIGATION__<span id="headerSection">מרכז הציוד</span><div id="identity" class="identity" hidden><span id="who"></span><a class="homeLink" href="/">חזרה למסך הבית</a><details id="profileMenu" class="profileMenu"><summary aria-label="תפריט פרופיל" title="תפריט פרופיל"><span id="accountAvatar"></span></summary><div class="profileMenuActions"><button type="button" id="logout">התנתקות</button></div></details></div><a class="siteEmblemLink" href="/" aria-label="שחר חדש · מסך הבית"><img class="siteEmblem" src="__MISSION_EMBLEM__" alt="סמל המשלחת" width="46" height="46"></a></header>
+__SITE_LOADING__<main>
+<section id="auth" class="panel auth" hidden aria-labelledby="authTitle">
+ <img class="loginEmblem" src="__MISSION_EMBLEM__" alt="סמל המשלחת" width="84" height="84">
+ <h1 id="authTitle"></h1>
+ <p id="authIntro" class="muted"></p>
+ <form id="authForm">
+  <label id="codeLabel" hidden>קוד הגדרה<input name="code" required autocomplete="off" dir="ltr"></label>
+  <label id="usernameLabel">שם משתמש<input name="username" required autocomplete="username" autocapitalize="none" spellcheck="false" dir="ltr" value="IDAN_SHITRIT"></label>
+  <div class="loginSecret">
+   <label for="loginPass">סיסמה</label>
+   <div class="loginPassBox">
+    <input id="loginPass" name="password" type="password" required dir="ltr" autocomplete="current-password">
+    <button type="button" id="showPass" aria-label="הצגת סיסמה" aria-controls="loginPass" aria-pressed="false">
+     <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/><path class="eyeSlash" d="M3 3l18 18"/></svg>
+    </button>
+   </div>
+  </div>
+  <label class="rememberLogin" id="rememberLogin"><input type="checkbox" name="remember">זכור אותי</label>
+  <p class="error" role="alert"></p>
+  <button class="primary" type="submit">כניסה</button>
+ </form>
+ <button id="recover" type="button">איפוס סיסמת מנהל</button>
+</section>
+<section class="panel auth" id="passwordChange" hidden><h2>בחירת סיסמה חדשה</h2>
+<p class="muted">יש לבחור סיסמה חדשה בת 12 תווים לפחות כדי להמשיך.</p><form id="passwordChangeForm">
+<label>סיסמה חדשה<input type="password" name="password" autocomplete="new-password" minlength="12" maxlength="128" required dir="ltr"></label>
+<label>אימות סיסמה חדשה<input type="password" name="confirmPassword" autocomplete="new-password" minlength="12" maxlength="128" required dir="ltr"></label>
+<p class="error" role="alert"></p><button class="primary">שמירה והמשך</button></form></section><section id="app" hidden>
+
+<div class="workspace">
+<div class="hero categoryHero" id="warehouseHero"><h1>ניהול המחסן</h1></div>
+<div id="warehouseActionsParking" hidden><div class="warehouseActions" id="warehouseActions">
+<button type="button" class="primary" id="addItem" aria-label="הוספת פריט" title="הוספת פריט">
+<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+<button type="button" id="newMove" aria-label="רישום תנועה" title="רישום תנועה">
+<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12v8H4V4h9m-5 8h4m-4 4h7m-1-8 5-5 2 2-5 5-3 1z"/></svg></button>
+<button type="button" id="mic" aria-label="הפעלת האזנה" title="הפעלת האזנה" aria-pressed="false">
+<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11v1a7 7 0 0 0 14 0v-1m-7 8v3m-4 0h8"/></svg></button></div></div>
+<div class="categoryBanner" id="teamHero" hidden><div class="hero categoryHero"><h1>צוות</h1></div><button type="button" class="teamPortraitCard" id="openTeamPortrait" aria-label="הגדלת תמונת הצוות" aria-haspopup="dialog" hidden><img id="teamPortrait" alt="" width="1480" height="600"></button></div>
+<dialog id="teamPortraitDialog" aria-label="תמונת הצוות"><form method="dialog"><button autofocus>סגירה</button></form><img id="expandedTeamPortrait" alt="תמונה קבוצתית של חמשת חברי הצוות" width="1480" height="600"></dialog>
+<nav class="sectionTabs" id="warehouseTabs" aria-label="מחסן">
+<a href="/warehouse" data-work-tab="inventory">מלאי וציוד</a><a href="/warehouse?view=journal" data-work-tab="journal">תנועות מלאי</a>
+<a href="/warehouse?view=scrap" data-work-tab="scrap">גריטה</a></nav>
+<nav class="sectionTabs" id="teamTabs" aria-label="צוות" hidden>
+<a href="/warehouse?view=rounds" data-work-tab="rounds">סבב השחרות והלבנות</a><a href="/warehouse?view=opening" data-work-tab="opening">תורנויות</a>
+<a href="/warehouse?view=users" data-work-tab="users" data-admin-only hidden>ניהול משתמשים</a></nav>
+<p id="voiceMessage" class="muted" role="status" hidden></p>
+<button id="botToggle" class="primary" aria-label="פתיחת צ׳אט" aria-controls="botBox" aria-expanded="false">💬</button>
+<section id="botBox" class="panel" aria-label="צ׳אט" hidden>
+<h2>עוזר ציוד</h2><div id="botHistory" role="log" aria-label="הודעות"></div>
+<form id="botForm"><input name="command" aria-label="הודעה לצ׳אט" required maxlength="300" placeholder="מה לעשות?"><button class="primary">שליחה</button></form>
+</section>
+<div class="warehouseLayout" id="warehouseLayout"><section class="panel" id="panel"></section><aside class="orderList" id="orderList" aria-label="ציוד להזמנה" hidden></aside></div></div>
+</section><p id="notice" class="notice" role="status"></p></main>
+<dialog id="modal"><h2 id="modalTitle"></h2><div id="heard" class="transcript" aria-live="polite" hidden></div><form id="editor"></form></dialog>
+<script>__SITE_LOADING_SCRIPT__
+
+const $ = id => document.getElementById(id);
+const states=['מלאי מספק','נדרש חידוש','אזל מהמלאי'];
+const types=['הוצאה','החזרה','קליטה','עדכון אספקה'];
+const initialView=new URLSearchParams(location.search).get('view');
+const legacyMappingLink=location.hash==='#mapping';
+let state={}, view=['rounds','opening','journal','scrap','users','orders','purchases'].includes(initialView)?initialView:(location.hash==='#history'?'journal':location.pathname==='/warehouse'||legacyMappingLink?'inventory':'home'), search='', filter=null, shelfFilter=null, mode='', moveId='', micOn=false, recognition, capture=false, reviewing=false, spoken='', live='', timer;
+let busy=false, recovering=false, editorContext={};
+function esc(value){return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+const options=(values,selected)=>values.map(v=>'<option'+(v===selected?' selected':'')+'>'+esc(v)+'</option>').join('');
+const formData=form=>Object.fromEntries(new FormData(form));
+const sessionKey='warehouse.session';
+function readSession(){try{return sessionStorage.getItem(sessionKey);}catch{return null;}}
+function saveSession(token){try{if(token)sessionStorage.setItem(sessionKey,token);else sessionStorage.removeItem(sessionKey);}catch{}}
+let sessionToken=readSession();
+async function api(action,data){
+ const headers={};
+ if(sessionToken)headers.Authorization='Bearer '+sessionToken;
+ if(data)headers['Content-Type']='application/json';
+ const response=await fetch('/api/'+action,{headers,...(data?{method:'POST',body:JSON.stringify(data)}:{})});
+ const result=await response.json();
+ if(!response.ok) throw new Error(result.error);
+ if(result.sessionToken){sessionToken=result.sessionToken;saveSession(sessionToken);}
+ if(action==='logout'||(action==='state'&&!result.user)){sessionToken=null;saveSession(null);}
+ return result;
+}
+$('openTeamPortrait').onclick=()=>{
+ $('expandedTeamPortrait').src=$('teamPortrait').src;
+ $('teamPortraitDialog').showModal();
+};
+$('teamPortraitDialog').addEventListener('close',()=>$('expandedTeamPortrait').removeAttribute('src'));
+let teamPortraitSession;
+async function loadTeamPortrait(){
+ const token=sessionToken;
+ if(teamPortraitSession===token)return;
+ teamPortraitSession=token;
+ try{
+  const {image}=await api('teamPortrait');
+  const portrait=new Image();
+  portrait.src=image;
+  await portrait.decode();
+  if(teamPortraitSession!==token)return;
+  $('teamPortrait').src=portrait.src;
+  $('teamPortrait').parentElement.hidden=false;
+  $('teamHero').classList.add('hasTeamPortrait');
+ }catch{
+  if(teamPortraitSession===token)teamPortraitSession=undefined;
+ }
+}
+function clearTeamPortrait(){
+ teamPortraitSession=undefined;
+ if($('teamPortraitDialog').open)$('teamPortraitDialog').close();
+ $('teamHero').classList.remove('hasTeamPortrait');
+ $('teamPortrait').parentElement.hidden=true;
+ $('teamPortrait').removeAttribute('src');
+}
+async function refresh(){state=await api('state');render();}
+function render(){
+ closeSiteNav();
+ const user=state.user;
+ document.body.classList.toggle('roundsView',view==='rounds');
+ document.body.classList.toggle('equipmentSignedIn',!!user&&!user.mustChangePassword);
+ document.body.classList.toggle('loginScreen',!user);
+ setLoginVisibility(false);
+ $('auth').hidden=!!user;$('app').hidden=!user||!!user.mustChangePassword;$('identity').hidden=!user;
+ $('passwordChange').hidden=!user?.mustChangePassword;
+ document.querySelector('.siteNav').hidden=!user||!!user.mustChangePassword;
+ if(!user||user.mustChangePassword){clearTeamPortrait();clearAmazonPurchases();}
+ if(user?.mustChangePassword){$('who').textContent=user.name;$('accountAvatar').innerHTML=userNameCell(user);return;}
+ if(!user){
+  $('recover').hidden=state.setup;
+  $('recover').textContent=recovering?'חזרה לכניסה':'איפוס סיסמת מנהל';
+  $('authTitle').textContent=recovering?'איפוס סיסמת מנהל':state.setup?'הגדרת חשבון מנהל':'שחר חדש';
+  $('authIntro').textContent=recovering?'הזינו קוד איפוס ובחרו סיסמה חדשה בת 12 תווים לפחות.':state.setup?'חשבון המנהל הוא IDAN_SHITRIT. הזינו קוד הגדרה ובחרו סיסמה בת 12 תווים לפחות.':'כניסה לחשבון הצוות';
+  $('codeLabel').hidden=!state.setup&&!recovering;$('usernameLabel').hidden=!!state.setup||recovering;
+  $('codeLabel').firstChild.textContent=recovering?'קוד איפוס':'קוד הגדרה';
+  $('rememberLogin').hidden=!!state.setup||recovering;
+  $('authForm').remember.disabled=$('rememberLogin').hidden;
+  $('authForm').code.disabled=$('codeLabel').hidden;
+  $('authForm').username.disabled=$('usernameLabel').hidden;
+  $('authForm').password.autocomplete=(state.setup||recovering)?'new-password':'current-password';
+  $('authForm').querySelector('button[type=submit]').textContent=recovering?'שמירת סיסמה חדשה':state.setup?'יצירת חשבון מנהל':'כניסה';
+  return;
+ }
+ $('accountAvatar').innerHTML=userNameCell(user);
+ $('who').textContent=user.name+' · '+(user.role==='admin'?'מנהל':'חבר צוות');
+ if(user.role!=='admin'&&view==='users')view='rounds';
+ const teamView=['rounds','opening','users'].includes(view);
+ const titles={home:'בית',inventory:'מחסן ציוד',journal:'מחסן ציוד',scrap:'גריטה',orders:'רכש',purchases:'רכש',rounds:'צוות',opening:'צוות',users:'צוות'};
+ $('headerSection').textContent='מרכז הציוד / '+titles[view];
+ $('voiceMessage').hidden=teamView||!$('voiceMessage').textContent;
+ $('warehouseHero').hidden=teamView||view==='home';
+ $('warehouseHero').querySelector('h1').textContent=titles[view];
+ $('teamHero').hidden=!teamView;
+ if(teamView)void loadTeamPortrait();else clearTeamPortrait();
+ $('warehouseTabs').hidden=true;
+ $('teamTabs').hidden=!teamView;
+ const showOrders=view==='inventory'&&inventoryMode==='warehouse';
+ $('warehouseLayout').classList.toggle('hasOrderList',showOrders);
+ $('orderList').hidden=!showOrders;
+ if(showOrders)renderWarehouseOrders();
+ $('panel').classList.toggle('overviewPage',view==='home');
+ const navCount=$('navOrderCount');navCount.textContent=state.orders?.length??0;navCount.hidden=!state.orders?.length;
+ document.querySelectorAll('.navDrop [data-admin-only]').forEach(link=>link.hidden=user.role!=='admin');
+ document.querySelectorAll('.siteNav [data-section]').forEach(link=>{
+  if(link.hasAttribute('data-admin-only'))link.hidden=user.role!=='admin';
+  if(link.dataset.section===(teamView?'team':view==='journal'?'inventory':view==='purchases'?'orders':view))link.setAttribute('aria-current','page');
+  else link.removeAttribute('aria-current');
+ });
+ document.querySelectorAll('[data-work-tab]').forEach(link=>{
+  if(link.hasAttribute('data-admin-only'))link.hidden=user.role!=='admin';
+  if(link.dataset.workTab===view)link.setAttribute('aria-current','page');
+  else link.removeAttribute('aria-current');
+ });
+ renderPanel();
+}
+function table(headers,rows,empty){
+ if(!rows.length)return '<div class="empty">'+empty+'</div>';
+ return '<div class="table"><table><thead><tr>'+headers.map(h=>'<th scope="col">'+h+'</th>').join('')+'</tr></thead><tbody>'+rows.join('')+'</tbody></table></div>';
+}
+function inventoryAction(attribute,id,label,shape){
+ return '<button class="inventoryAction" type="button" '+attribute+'="'+esc(id)+'" aria-label="'+esc(label)+'" title="'+esc(label)+'">'+
+  '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">'+shape+'</svg></button>';
+}
+const printingSupplyCompatibility={
+ '52D0Z00':{
+  model:'Lexmark 520Z',
+  source:'https://www.lexmark.com/en_gb/printers/supply/7578/Lexmark-MS-MX710-711-810-812-MS811-817-818-MX717-718-Return-',
+  printers:[
+   'MS710dn','MS711dn','MS810de','MS810dn','MS810dtn','MS810n',
+   'MS811dn','MS811dtn','MS811n','MS812de','MS812dn','MS812dtn','MS817dn','MS818dn',
+   'MX710de','MX710dhe','MX711de','MX711dhe','MX717de','MX718de',
+   'MX810dfe','MX810dme','MX810dpe','MX810dxfe','MX810dxme','MX810dxpe',
+   'MX811dfe','MX811dme','MX811dpe','MX811dxfe','MX811dxme','MX811dxpe',
+   'MX812dfe','MX812dme','MX812dpe','MX812dxfe','MX812dxme','MX812dxpe'
+  ]
+ },
+ '50F0Z00':{
+  model:'Lexmark 500Z',
+  source:'https://www.lexmark.com/en_xm/printers/supply/7644/500Z-Black-Return-Program-Imaging-Unit',
+  printers:[
+   'MS310d','MS310dn','MS312dn','MS317dn','MS410d','MS410dn','MS415dn','MS417dn',
+   'MS510dn','MS517dn','MS610de','MS610dn','MS610dte','MS617dn',
+   'MX310dn','MX317dn','MX410de','MX417de','MX510de','MX511de','MX511dhe',
+   'MX511dte','MX517de','MX611de','MX611dhe','MX617de'
+  ]
+ },
+ "52D1H00": {
+  "model": "Lexmark 521H",
+  "type": "טונר שחור",
+  "source": "https://www.lexmark.com/b2b/nycdoe/FAMIS_Pricelist_July_2015.pdf",
+  "printers": [
+   "MS810de",
+   "MS810dn",
+   "MS810n",
+   "MS810dtn",
+   "MS811dn",
+   "MS811n",
+   "MS811dtn",
+   "MS812de",
+   "MS812dn",
+   "MS812dtn"
+  ]
+ },
+ "W2120X": {
+  "model": "HP 212X",
+  "type": "טונר שחור",
+  "source": "https://support.hp.com/ie-en/document/c04659807",
+  "printers": [
+   "Color LaserJet Enterprise M554",
+   "Color LaserJet Enterprise M555"
+  ]
+ },
+ "W2122X": {
+  "model": "HP 212X",
+  "type": "טונר צהוב",
+  "source": "https://support.hp.com/ie-en/document/c04659807",
+  "printers": [
+   "Color LaserJet Enterprise M554",
+   "Color LaserJet Enterprise M555"
+  ]
+ },
+ "W2123X": {
+  "model": "HP 212X",
+  "type": "טונר מג׳נטה",
+  "source": "https://support.hp.com/ie-en/document/c04659807",
+  "printers": [
+   "Color LaserJet Enterprise M554",
+   "Color LaserJet Enterprise M555"
+  ]
+ },
+ "CE410X": {
+  "model": "HP 305X",
+  "type": "טונר שחור",
+  "source": "https://support.hp.com/us-en/document/c03257596",
+  "printers": [
+   "LaserJet Pro 300 color M351",
+   "LaserJet Pro 400 color M451"
+  ]
+ },
+ "Q6003A": {
+  "model": "HP 124A",
+  "type": "טונר מג׳נטה",
+  "source": "https://h20195.www2.hp.com/v2/getpdf.aspx/c07461598.pdf",
+  "printers": [
+   "Color LaserJet 1600",
+   "Color LaserJet 2600",
+   "Color LaserJet 2605",
+   "Color LaserJet CM1015 MFP",
+   "Color LaserJet CM1017 MFP"
+  ]
+ },
+ "Q7553A": {
+  "model": "HP 53A",
+  "type": "טונר שחור",
+  "source": "https://www.hp.com/us-en/shop/pdp/hp-53a-black-original-laserjet-toner-cartridge",
+  "printers": [
+   "LaserJet P2015",
+   "LaserJet P2015d",
+   "LaserJet P2015x",
+   "LaserJet P2015dn",
+   "LaserJet M2727nf MFP"
+  ]
+ },
+ "Q6001A": {
+  "model": "HP 124A",
+  "type": "טונר כחול / ציאן",
+  "source": "https://support.hp.com/au-en/document/c02639296",
+  "printers": [
+   "Color LaserJet 1600",
+   "Color LaserJet 2605",
+   "Color LaserJet 2605dn",
+   "Color LaserJet 2605dtn",
+   "Color LaserJet CM1015 MFP",
+   "Color LaserJet CM1017 MFP"
+  ]
+ },
+ '70C1HK0':{model:'Lexmark 70C1HK0',type:'טונר שחור',
+  source:'https://publications.lexmark.com/publications/lexmark_hardware/CS41x/UG/html/en/ordering-supplies.html',printers:['CS410n','CS410dn','CS410dtn']},
+ '70C1HC0':{model:'Lexmark 70C1HC0',type:'טונר כחול / ציאן',
+  source:'https://publications.lexmark.com/publications/lexmark_hardware/CS41x/UG/html/en/ordering-supplies.html',printers:['CS410n','CS410dn','CS410dtn']},
+ '70C1HM0':{model:'Lexmark 70C1HM0',type:'טונר מג׳נטה',
+  source:'https://publications.lexmark.com/publications/lexmark_hardware/CS41x/UG/html/en/ordering-supplies.html',printers:['CS410n','CS410dn','CS410dtn']},
+ '70C1HY0':{model:'Lexmark 70C1HY0',type:'טונר צהוב',
+  source:'https://publications.lexmark.com/publications/lexmark_hardware/CS41x/UG/html/en/ordering-supplies.html',printers:['CS410n','CS410dn','CS410dtn']},
+ 'PG245XL':{model:'Canon PG-245XL',type:'מחסנית דיו שחור',
+  source:'https://www.usa.canon.com/support/p/pixma-mx492',printers:['PIXMA MX492']},
+ 'CL246':{model:'Canon CL-246',type:'מחסנית דיו צבעוני',
+  source:'https://www.usa.canon.com/support/p/pixma-mx492',printers:['PIXMA MX492']}
+};
+function inventoryItemName(item){
+ const linked=printerSupplyFor(item);
+ if(linked)return '<b>'+esc(item.name)+'</b><div class="inventoryBuying">'+amazonPurchaseLink(linked.skus[0].code,linked.name)+'</div>'+printerCompatibility(linked);
+ const code=item.name.toUpperCase().replaceAll('-','').split(/[^A-Z0-9]+/).find(part=>printingSupplyCompatibility[part]);
+ const supply=printingSupplyCompatibility[code];
+ if(!supply)return '<b>'+esc(item.name)+'</b>';
+ return '<div class="inventoryBuying">'+amazonPurchaseLink(code,supply.model)+'</div><details class="inventoryCompatibility"><summary><b>'+esc(item.name)+'</b><small>מדפסות מתאימות</small></summary>'+
+  '<div><p>'+esc(supply.model)+' · '+esc(supply.type??'יחידת הדמיה')+'</p><ul dir="ltr">'+
+  supply.printers.map(model=>'<li>'+esc(model)+'</li>').join('')+'</ul>'+
+  '<a href="'+supply.source+'" target="_blank" rel="noopener noreferrer">תאימות באתר היצרן</a></div></details>';
+}
+function itemLocations(item){return item.locations??(item.location?[item.location]:[]);}
+function warehouseStockClass(status){return status===states[0]?'stockGood':status===states[1]?'stockWarn':status===states[2]?'stockBad':'';}
+function quantityStock(item){
+ const status=item.printerStock?{good:states[0],warn:states[1],bad:states[2]}[item.printerStock]:item.count===0?states[2]:Number.isSafeInteger(item.reorderAt)&&item.count<=item.reorderAt?states[1]:states[0];
+ return '<button type="button" class="countEditor '+warehouseStockClass(status)+'" data-count="'+esc(item.id)+'" aria-label="'+esc('עדכון כמות של '+item.name)+'" aria-description="'+esc(status)+'" title="'+esc(status+(item.printerSupplyKey?' · עדכון כמות':' · עדכון כמות וסף חידוש'))+'">'+esc(item.count)+'</button>';
+}
+function reorderField(value=''){
+ return '<label>חידוש מלאי כשנותרו עד<input name="reorderAt" type="number" min="0" max="100000" value="'+esc(value??'')+'"></label>'+
+  '<p class="muted">כשמגדירים סף, מצב האספקה מתעדכן אוטומטית לפי הכמות. אפשר להשאיר ריק.</p>';
+}
+function openCount(id){
+ const item=state.items.find(entry=>entry.id===id);
+ if(!item)return;
+ const supply=printerSupplyFor(item);
+ openEditor('itemCount','ספירת מלאי · '+item.name,
+  '<label>כמות בפועל<input name="count" type="number" min="0" max="'+(item.serial?1:100000)+'" required value="'+item.count+'"></label>'+(supply?'<p class="printerStockHint">מינימום למשפחה: <b>'+supply.minimum+'</b>. אפשר לערוך אותו בתצוגת טונרים ומיכלי פסולת.</p>':reorderField(item.reorderAt)),
+  'שמירת ספירה');
+ editorContext={item:id,expectedCount:item.count,expectedReorderAt:item.reorderAt??null};
+}
+function openLocations(id){
+ const item=state.items.find(entry=>entry.id===id);
+ if(!item)return;
+ openEditor('itemLocations','מיקומים · '+item.name,
+  '<label>מדפים<input name="location" maxlength="1000" dir="auto" placeholder="A2, A3" value="'+esc(itemLocations(item).join(', '))+'"></label>'+
+  '<p class="muted">מפרידים בין מדפים בפסיק. הכמות הרשומה היא הסך הכולל בכל המדפים.</p>','שמירת מיקומים');
+ editorContext={item:id};
+}
+function inventoryRows(){
+ const items=state.items.filter(i=>matchesMultiSelection(i.kind,filter)&&(normalizeMultiSelection(shelfFilter)===null||itemLocations(i).some(shelf=>matchesMultiSelection(shelf,shelfFilter)))&&[i.name,i.serial,...itemLocations(i)].some(v=>String(v??'').toLowerCase().includes(search.toLowerCase())));
+ $('rows').innerHTML=table(['פריט','סוג','מדפים','מספר סידורי','זמין / מצב אספקה','פעולה'],items.map(i=>{
+  const status=i.kind==='asset'?quantityStock(i):'<span class="badge supplyStock '+warehouseStockClass(i.stock)+'">'+esc(i.stock)+'</span>';
+  return '<tr><td>'+productTitle(i.name,inventoryItemName(i),printerSupplyFor(i)?.category)+'</td><td>'+(i.kind==='asset'?'ציוד במעקב':'מתכלה')+'</td><td>'+'<button type="button" class="shelfLocations" data-locations="'+esc(i.id)+'" aria-label="'+esc('עריכת מיקומים של '+i.name)+'" title="עריכת מיקומים">'+(itemLocations(i).map(location=>'<bdi class="shelfTag">'+esc(location)+'</bdi>').join('')||'<span class="shelfUnassigned">ללא מיקום</span>')+'</button>'+'</td><td>'+esc(i.serial||'—')+'</td><td>'+status+'</td><td><div class="inventoryRowActions">'+
+   inventoryAction('data-transfer',i.id,'העברה ליחידה','<path d="M3 7h17m-4-4 4 4-4 4M21 17H4m4-4-4 4 4 4"/>')+
+   inventoryAction('data-item',i.id,'רישום תנועה','<path d="m4 16-1 5 5-1L20 8l-4-4L4 16zm9-9 4 4"/>')+
+   inventoryAction('data-scrap',i.id,'העברה לגריטה','<path d="M3 8h18v12H3zm0 0 3-5h12l3 5M12 10v6m-3-3 3 3 3-3"/>')+
+   inventoryAction('data-delete-item',i.id,'מחיקה מהמלאי','<path d="M3 6h18M8 6V3h8v3m3 0-1 15H6L5 6m5 4v7m4-7v7"/>')+'</div></td></tr>';
+ }),state.items.length?'אין פריטים שמתאימים לחיפוש.':'המחסן ריק. הוסיפו פריט מתכלה או ציוד למעקב.');
+ $('rows').querySelectorAll('[data-count]').forEach(button=>button.onclick=()=>openCount(button.dataset.count));
+ $('rows').querySelectorAll('[data-locations]').forEach(button=>button.onclick=()=>openLocations(button.dataset.locations));
+ $('rows').querySelectorAll('[data-scrap]').forEach(b=>b.onclick=()=>openScrap(b.dataset.scrap));
+ $('rows').querySelectorAll('[data-delete-item]').forEach(b=>b.onclick=()=>confirmItemDeletion(b.dataset.deleteItem));
+ $('rows').querySelectorAll('[data-transfer]').forEach(button=>button.onclick=()=>openEquipmentTransfer(button.dataset.transfer));
+ $('rows').querySelectorAll('[data-item]').forEach(b=>b.onclick=()=>openMove(b.dataset.item));
+}
+function userNameCell(user){
+ const initials=String(user.name??'').trim().split(/\s+/).slice(0,2).map(word=>word[0]??'').join('');
+ const avatar=user.portrait&&/^data:image\/webp;base64,[a-z0-9+/=]+$/i.test(user.portrait)?
+  '<img class="userPortrait" src="'+esc(user.portrait)+'" alt="" width="36" height="36">':
+  '<span class="userPortrait" aria-hidden="true">'+esc(initials||'•')+'</span>';
+ return '<div class="userNameCell">'+avatar+'<span>'+esc(user.name)+'</span></div>';
+}
+function renderPanel(){
+ const panel=$('panel');
+ panel.classList.toggle('purchasesPage',view==='purchases');
+ const actions=$('warehouseActions');
+ $('warehouseActionsParking').append(actions);
+ if(view==='home'){renderEquipmentOverview(panel);return;}
+ if(view==='orders'){renderProcurement(panel);return;}
+ if(view==='purchases'){renderAmazonPurchases(panel);return;}
+ if(view==='rounds'||view==='opening'){renderRounds(panel);return;}
+ if(view==='scrap'){renderScrap(panel);return;}
+ if(view==='inventory'){
+  if(inventoryMode==='all'){renderEquipmentCatalog(panel,actions);return;}
+
+  if(inventoryMode==='deployed'){renderEquipmentUnits(panel,actions);return;}
+  if(inventoryMode==='printers'&&state.printerSupplies){renderPrinterSupplies(panel,actions);return;}
+  const shelves=[...new Set(state.items.flatMap(itemLocations))].sort((a,b)=>a.localeCompare(b,'he',{numeric:true}));
+  if(shelfFilter!==null)shelfFilter=shelfFilter.filter(shelf=>shelves.includes(shelf));
+  panel.innerHTML='<div class="tools" id="inventoryHeading"><h2>מלאי וציוד</h2></div>'+inventoryModes()+'<div class="tools"><input id="search" aria-label="חיפוש במלאי" placeholder="חיפוש שם, מיקום או מספר סידורי"><div class="inventoryFilters">'+multiFilterMarkup('shelfFilter','מדפים',shelves.map(shelf=>({id:shelf,label:shelf})),shelfFilter,'כל המדפים')+multiFilterMarkup('filter','סוג ציוד',[{id:'asset',label:'ציוד במעקב'},{id:'supply',label:'ציוד מתכלה'}],filter,'כל סוגי הציוד')+'</div></div><div id="rows"></div>';
+  bindInventoryModes(panel);
+  $('search').value=search;
+  bindMultiFilter('shelfFilter',shelfFilter,values=>{shelfFilter=values;inventoryRows();});
+  $('search').oninput=e=>{search=e.target.value;inventoryRows();};bindMultiFilter('filter',filter,values=>{filter=values;inventoryRows();});
+  $('inventoryHeading').append(actions);
+  inventoryRows();return;
+ }
+ if(view==='journal'){renderEquipmentJournal(panel);return;}
+ panel.innerHTML='<div class="tools"><h2>ניהול משתמשים</h2><button class="primary" id="addUser">＋ פתיחת משתמש</button><button id="temporaryPasswords">סיסמה זמנית לצוות</button></div>'+table(['שם מלא','שם משתמש','הרשאה','טלפון','גישה','פעולה'],state.users.map(u=>'<tr><td>'+userNameCell(u)+'</td><td dir="ltr">'+esc(u.username)+'</td><td>'+(u.role==='admin'?'מנהל':'חבר צוות')+'</td><td dir="ltr">'+esc(u.phone||'—')+'</td><td>'+(u.active?'פעיל':'ממתין להגדרת סיסמה')+'</td><td><button data-profile="'+esc(u.id)+'">עריכת פרטים</button></td></tr>'),'אין משתמשים.');
+ $('temporaryPasswords').onclick=()=>openEditor('temporaryPasswords','סיסמה זמנית לצוות',
+  '<p>האיפוס חל על חשבונות הצוות ומנתק את החיבורים שלהם. בכניסה הבאה כל אחד יבחר סיסמה אישית.</p>'+
+  '<label>סיסמה זמנית<input type="password" name="password" minlength="12" maxlength="128" required autocomplete="new-password" dir="ltr"></label>','הגדרת סיסמה לצוות');
+ panel.querySelectorAll('[data-profile]').forEach(b=>b.onclick=()=>openProfile(b.dataset.profile));
+ $('addUser').onclick=()=>openEditor('user','פתיחת משתמש','<label>שם מלא<input name="name" required maxlength="100"></label><label>שם משתמש באנגלית<input name="username" dir="ltr" required pattern="[A-Za-z0-9._\\-]{3,40}" autocomplete="off"></label><label>סיסמה<input name="password" dir="ltr" type="password" required minlength="12" maxlength="128" autocomplete="new-password"></label>','יצירת משתמש');
+}
+function openEditor(action,title,fields,submit){
+ mode=action;editorContext={};
+ $('modalTitle').textContent=title;
+ $('heard').hidden=true;
+ $('editor').innerHTML=fields+'<p class="error" role="alert"></p><div class="formActions"><button class="primary">'+submit+'</button><button type="button" id="cancel">ביטול</button></div>';
+ $('cancel').onclick=()=> $('modal').close();
+ if(!$('modal').open)$('modal').showModal();
+}
+function openItem(){
+ openEditor('item','הוספת פריט','<label>שם פריט<input name="name" required maxlength="100"></label><label>מדפים<input name="location" maxlength="1000" placeholder="A2, A3" dir="auto"></label><p class="muted">לכמה מדפים, מפרידים בפסיק. הכמות היא הסך הכולל בכל המדפים.</p><label>סוג ציוד<select name="kind"><option value="supply">ציוד מתכלה</option><option value="asset">ציוד במעקב</option></select></label><label id="stockLabel">מצב אספקה<select name="stock">'+options(states)+'</select></label><div id="assetFields" class="cols" hidden><label>כמות זמינה<input name="count" type="number" min="0" max="100000" value="1" required></label><label>מספר סידורי<input name="serial" maxlength="100"></label>'+reorderField()+'</div>','הוספה למלאי');
+ const f=$('editor');
+ f.kind.onchange=()=>{$('stockLabel').hidden=f.kind.value==='asset';$('assetFields').hidden=f.kind.value!=='asset';f.count.disabled=f.kind.value!=='asset';f.serial.disabled=f.kind.value!=='asset';f.reorderAt.disabled=f.kind.value!=='asset';};f.kind.onchange();
+}
+function openMove(itemId='', draft={}, voice=false){
+ if(!state.items.length && !voice){$('notice').textContent='הוסיפו פריט למלאי לפני רישום תנועה.';openItem();return;}
+ moveId=crypto.randomUUID();
+ openEditor('move',voice?'אישור תנועה קולית':'רישום תנועה','<label>שם מלא<input name="person" required maxlength="100"></label><div class="cols"><label>פעולה<select name="type" required><option value="">בחירה</option>'+options(types)+'</select></label><label>פריט<select name="item" required><option value="">בחירה</option>'+state.items.map(i=>'<option value="'+i.id+'">'+esc(i.name+(i.serial?' · '+i.serial:''))+'</option>').join('')+'</select></label></div><label id="quantityLabel" hidden>כמות<input name="quantity" type="number" min="1" max="100000" required></label><label id="afterLabel" hidden>מצב אספקה לאחר התנועה<select name="stock" required><option value="">בחירה</option>'+options(states)+'</select></label><label>הערה<input name="note" maxlength="300"></label>','אישור ועדכון המלאי');
+ const f=$('editor');
+ f.person.value=draft.person??(voice?'':state.user.name);
+ f.type.value=draft.type??(voice?'':'הוצאה');f.item.value=itemId;
+ f.quantity.value=draft.quantity??(voice?'':1);f.note.value=draft.note??'';
+ f.item.onchange=()=>{
+  const item=state.items.find(i=>i.id===f.item.value);
+  const asset=item?.kind==='asset', supply=item?.kind==='supply';
+  $('quantityLabel').hidden=!asset;f.quantity.disabled=!asset;
+  $('afterLabel').hidden=!supply;f.stock.disabled=!supply;
+  f.type.options[4].disabled=!!asset;
+  if(asset&&f.type.value===types[3])f.type.value='';
+  f.stock.value='';
+ };
+ f.item.onchange();if(draft.stock&& !f.stock.disabled)f.stock.value=draft.stock;
+}
+async function submit(form,action,data){
+ if(busy)return;
+ busy=true;
+ const button=form.querySelector('button:not([type=button])');
+ button.disabled=true;form.querySelector('.error').textContent='';
+ try{
+  await api(action,data);
+  if(action==='recover')recovering=false;
+  await refresh();
+  if(form===$('authForm')&&!state.user)throw new Error('הכניסה אושרה, אבל ההתחברות לא נשמרה. נסו שוב.');
+  if(form===$('editor')){$('modal').close();$('notice').textContent=['move','scrap'].includes(action)?'התנועה נרשמה והמלאי עודכן.':'הנתונים נשמרו.';}
+  form.reset();
+ }catch(e){form.querySelector('.error').textContent=e.message;}
+ finally{busy=false;button.disabled=false;}
+}
+function setLoginVisibility(visible){
+ $('loginPass').type=visible?'text':'password';
+ $('showPass').setAttribute('aria-pressed',String(visible));
+ $('showPass').title=visible?'הסתרת סיסמה':'הצגת סיסמה';
+}
+$('showPass').onclick=()=>setLoginVisibility($('loginPass').type==='password');
+$('recover').onclick=()=>{recovering=!recovering;$('authForm').reset();$('authForm').querySelector('.error').textContent='';render();};
+$('passwordChangeForm').onsubmit=e=>{e.preventDefault();submit(e.currentTarget,'changePassword',formData(e.currentTarget));};
+$('authForm').onsubmit=e=>{e.preventDefault();setLoginVisibility(false);submit(e.currentTarget,recovering?'recover':state.setup?'setup':'login',formData(e.currentTarget));};
+$('editor').onsubmit=e=>{e.preventDefault();if(capture)return;submit(e.currentTarget,mode,{...formData(e.currentTarget),id:moveId,...editorContext});};
+$('addItem').onclick=openItem;
+$('newMove').onclick=()=>openMove();
+$('logout').onclick=async()=>{try{await api('logout',{});$('profileMenu').open=false;$('botHistory').replaceChildren();$('botBox').hidden=true;$('botToggle').setAttribute('aria-expanded','false');stopMic();await refresh();$('notice').textContent='';}catch(e){$('notice').textContent=e.message;}};
+const wake=/(?:שחר\s+חדש|מפקד\s+המחסן)/;
+const verbs=/\s*(לקחתי|לקח|הוצאתי|הוציא|החזרתי|החזיר|הכנסתי|הכניס|קלטתי|קלט|עדכנתי)\s+/;
+const numbers={'אחד':1,'אחת':1,'שני':2,'שתי':2,'שניים':2,'שתיים':2,'שלוש':3,'שלושה':3,'ארבע':4,'ארבעה':4,'חמש':5,'חמישה':5,'שש':6,'שישה':6,'עשר':10,'עשרה':10};
+function parseSpeech(text){
+ const match=text.match(verbs);
+ if(!match)return {};
+ const verb=match[1], person=text.slice(0,match.index).replace(/^[\s,.:]+|[\s,.:]+$/g,'');
+ const type=verb.startsWith('החזר')?types[1]:/^(הכ|קל)/.test(verb)?types[2]:verb==='עדכנתי'?types[3]:types[0];
+ const remainder=text.slice(match.index+match[0].length).trim();
+ const cleaned=remainder.replace(/[.,!?״"]/g,' ').replace(/\s+/g,' ').trim();
+ const [first,...rest]=cleaned.split(' ');
+ const explicit=Number(first)||numbers[first];
+ const subject=(explicit?rest.join(' '):cleaned).replace(/^את /,'');
+ const matches=state.items.filter(i=>subject.toLowerCase()===i.name.toLowerCase() || subject.toLowerCase().startsWith(i.name.toLowerCase()+' '));
+ matches.sort((a,b)=>b.name.length-a.name.length);
+ const exactSerial=matches.find(i=>i.serial&&subject.toLowerCase().includes(i.serial.toLowerCase()));
+ const item=exactSerial??(matches[0]&&matches.filter(i=>i.name===matches[0].name).length===1?matches[0]:null);
+ return {item:item?.id,person,type,quantity:explicit||1,stock:states.find(s=>subject.includes(s))};
+}
+function displaySpeech(value){
+ $('heard').hidden=false;
+ $('heard').textContent=value||'מקשיב… אמרו שם מלא, פעולה ושם פריט.';
+}
+function finishSpeech(){
+ if(!capture)return;
+ clearTimeout(timer);capture=false;
+ const phrase=(spoken+' '+live).trim();
+ reviewing=true;
+ const draft=parseSpeech(phrase);
+ openMove(draft.item,draft,true);
+ displaySpeech(phrase||'אפשר להשלים את פרטי התנועה ידנית.');
+}
+function startCapture(){
+ capture=true;reviewing=false;spoken='';live='';
+ openEditor('voice','שחר חדש מקשיב','<p class="muted">לדוגמה ״דנה לוי לקחתי שתי מצלמות״</p><button type="button" id="reviewNow">מעבר לאישור</button>','אישור ועדכון המלאי');
+ $('editor').querySelector('.primary').hidden=true;
+ $('reviewNow').onclick=finishSpeech;
+ displaySpeech();
+ clearTimeout(timer);timer=setTimeout(finishSpeech,10000);
+}
+function handleSpeech(event){
+ if(!micOn||reviewing||!state.user||($('modal').open&&!capture))return;
+ live='';
+ for(let i=event.resultIndex;i<event.results.length;i++){
+  const result=event.results[i];
+  let text=result[0].transcript.trim();
+  if(!capture){
+   const match=text.match(wake);
+   if(!match)continue;
+   startCapture();
+   text=text.slice(match.index+match[0].length).replace(/^[\s,.:]+/,'');
+  }else if(wake.test(text)){
+   text=text.split(wake).at(-1).replace(/^[\s,.:]+/,'');
+  }
+  if(result.isFinal)spoken=(spoken+' '+text).trim();
+  else live=(live+' '+text).trim();
+ }
+ if(capture){
+  displaySpeech((spoken+' '+live).trim());
+  clearTimeout(timer);timer=setTimeout(finishSpeech,spoken?2300:10000);
+ }
+}
+function voiceStatus(title,help){
+ const mic=$('mic');
+ const action=micOn?'כיבוי האזנה':'הפעלת האזנה';
+ mic.setAttribute('aria-pressed',String(micOn));
+ mic.setAttribute('aria-label',action);
+ mic.title=action;
+ const message=$('voiceMessage');
+ message.textContent=title?title+' · '+help:'';
+ message.hidden=$('warehouseHero').hidden||!message.textContent;
+}
+function stopMic(){
+ micOn=false;recognition?.abort();
+ if(capture)finishSpeech();
+ voiceStatus('','');
+}
+$('mic').onclick=()=>{
+ if(micOn){stopMic();return;}
+ const Speech=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!Speech){voiceStatus('זיהוי דיבור אינו זמין','אפשר לרשום תנועה ידנית. נסו Chrome או Edge להפעלה קולית.');return;}
+ if(!window.confirm('להפעיל האזנה רציפה כל עוד האתר פתוח? שירות זיהוי הדיבור של הדפדפן עשוי לעבד שמע מחוץ למכשיר. הפעילו רק במקום שבו מותר לשתף שמע.'))return;
+ micOn=true;
+ recognition=new Speech();
+ recognition.lang='he-IL';recognition.continuous=true;recognition.interimResults=true;
+ recognition.onresult=handleSpeech;
+ recognition.onstart=()=>voiceStatus('האזנה פעילה','אמרו ״שחר חדש״ ואז שם מלא, פעולה ושם פריט.');
+ recognition.onend=()=>{const current=recognition;if(micOn)setTimeout(()=>{if(micOn&&current===recognition){try{current.start();}catch{stopMic();}}},450);};
+ recognition.onerror=e=>{
+  if(['no-speech','aborted'].includes(e.error))return;
+  stopMic();voiceStatus('ההאזנה הופסקה','בדקו את הרשאת המיקרופון ואת זמינות זיהוי הדיבור בדפדפן.');
+ };
+ voiceStatus('ממתין למיקרופון','אשרו גישה למיקרופון בחלון הדפדפן.');
+ try{recognition.start();}catch{stopMic();}
+};
+$('modal').onclose=()=>{clearTimeout(timer);capture=false;reviewing=false;spoken='';live='';};
+function confirmItemDeletion(id){
+ const item=state.items.find(entry=>entry.id===id);
+ if(!item)return;
+ openEditor('deleteItem','מחיקה מהמלאי','<p>למחוק לצמיתות את <strong>'+esc(item.name)+
+  '</strong> מרשימת המלאי? פעולות קודמות יישארו ביומן.</p>','אישור מחיקה');
+ editorContext={item:id};
+}
+function openScrap(id){
+ const item=state.items.find(entry=>entry.id===id);
+ if(!item)return;
+ if(item.kind==='asset'&&!item.count){$('notice').textContent='אין יחידות זמינות להעברה לגריטה עבור '+item.name+'.';return;}
+ moveId=crypto.randomUUID();
+ const fields=item.kind==='asset'?
+  '<label>כמות<input name="quantity" type="number" required min="1" max="'+item.count+'" value="1"></label>':
+  '<label>כמות ידועה<input name="quantity" type="number" min="1" max="100000"></label>'+
+  '<label>מצב אספקה אחרי ההעברה<select name="stock">'+options(states,item.stock)+'</select></label>';
+ openEditor('scrap','העברה לגריטה','<p class="muted">'+esc(item.name)+'</p>'+fields+
+  '<label>סיבה / הערה<input name="note" maxlength="300"></label>','אישור העברה לגריטה');
+ editorContext={item:id};
+}
+function openManualScrap(){
+ moveId=crypto.randomUUID();
+ openEditor('scrapManual','הוספה ישירה לגריטה','<label>שם פריט<input name="name" required maxlength="100"></label>'+
+  '<label>מספר סידורי<input name="serial" maxlength="100"></label>'+
+  '<label>כמות<input name="quantity" type="number" required min="1" max="100000" value="1"></label>'+
+  '<label>סיבה / הערה<input name="note" maxlength="300"></label>','הוספה לתור הגריטה');
+}
+function renderScrap(panel){
+ const entries=state.scrap;
+ const rows=status=>entries.filter(e=>e.status===status).map(e=>'<tr><td>'+esc(e.item)+'</td><td>'+esc(e.unit||'מחסן / רישום ישיר')+'</td><td>'+esc(e.serial||'—')+'</td><td>'+e.quantity+'</td><td>'+esc(e.note||'—')+'</td><td>'+esc(e.completedBy||e.by)+'</td><td>'+esc(new Date(e.completed||e.time).toLocaleString('he-IL',{timeZone:'America/New_York'}))+'</td>'+(status==='ממתין לגריטה'?'<td><button data-done="'+esc(e.id)+'">סימון כנגרט</button></td>':'')+'</tr>');
+ const columns=['פריט','יחידה / מקור','מספר סידורי','כמות','הערה','נרשם על ידי','מועד בניו יורק'];
+ panel.innerHTML='<div class="tools"><h2>ציוד ממתין לגריטה</h2><button id="manualScrap" class="primary">＋ הוספה לגריטה</button></div>'+table([...columns,'פעולה'],rows('ממתין לגריטה'),'אין כרגע ציוד שממתין לגריטה.')+'<h2 id="completed" style="margin-top:1.4rem">ציוד שנגרט</h2>'+table(columns,rows('נגרט'),'גריטות שהושלמו יופיעו כאן.');
+ if(location.hash==='#completed')requestAnimationFrame(()=>$('completed')?.scrollIntoView({block:'start'}));
+ $('manualScrap').onclick=openManualScrap;
+ panel.querySelectorAll('[data-done]').forEach(b=>b.onclick=()=>{
+  openEditor('scrapDone','סיום גריטה','<p class="muted">סמנו לאחר שהגריטה בוצעה בפועל.</p>','אישור סיום גריטה');
+  editorContext={id:b.dataset.done};
+ });
+}
+function openProfile(id){
+ const u=state.users.find(v=>v.id===id);
+ openEditor('profile',u.name,'<label>מספר טלפון בינלאומי<input name="phone" type="tel" dir="ltr" placeholder="+12125550123" value="'+esc(u.phone)+'"></label>'+(u.role==='admin'?'':'<label>'+(u.active?'סיסמה חדשה':'סיסמת כניסה')+'<input name="password" type="password" dir="ltr" minlength="12" maxlength="128" autocomplete="new-password"></label>'),'שמירת פרטים');
+ editorContext={user:id};
+}
+__ROUNDS_VIEW_SCRIPT__
+const shortDate = iso => iso.split('-').reverse().join('.');
+function renderRounds(panel){
+ const {days,today}=state.rounds;
+ const admin=state.user.role==='admin';
+ const week=shortDate(days[0].date)+' – '+shortDate(days[4].date);
+ if(view==='opening'){
+  const rows=days.map(day=>{
+   const label=new Date(day.date+'T12:00:00Z').toLocaleDateString('he-IL',{weekday:'long',timeZone:'UTC'});
+   return '<tr><th scope="row">'+esc(label)+(day.date===today?' <span class="badge">היום</span>':'')+
+    '</th><td>'+esc(day.opening)+'</td></tr>';
+  });
+  panel.innerHTML='<div class="tools"><div><h3>תורנות פתיחת יום</h3><b class="roundWeek" dir="ltr">'+esc(week)+
+   '</b><span class="muted">שעון ניו יורק</span></div></div>'+table(['יום','אחראי פתיחה · 07:30'],rows,'');
+ }else{
+  panel.innerHTML='<div class="tools"><div><h3>סבב השחרות והלבנות</h3><span class="muted">שעון ניו יורק</span></div>'+
+   (state.pushKey?'<details class="roundNotificationSettings"><summary>ניהול התראות</summary><div class="formActions"><button id="enablePush">הפעלת התראות בטלפון</button><button id="testPush">בדיקת התראה לעצמי</button>'+
+    (admin?'<button id="testPushAll" aria-controls="confirmPushAll" aria-expanded="false">בדיקת התראה לכל המכשירים</button>':'')+
+    '<button id="pushTiming" aria-controls="pushTimingLog" aria-expanded="false">זמני שליחת התראות</button>'+
+    '</div></details>':'')+'</div>'+
+   (state.pushKey?'<div id="pushTestStatus" class="notice" role="status"></div>'+
+    (admin?'<div id="confirmPushAll" class="formActions" hidden><span>לשלוח התראת בדיקה לכל המכשירים הרשומים?</span><button id="sendPushAll" class="primary">שליחת בדיקה</button><button id="cancelPushAll">ביטול</button></div>':''):'')+
+   '<div id="pushTimingLog" hidden></div>'+roundDayMarkup()+
+   '<details><summary>היסטוריית הסבב</summary>'+table(['סבב','משובץ','עדכון','עודכן על ידי','מועד'],(state.roundHistory??[]).map(entry=>
+    '<tr><td><bdi>'+esc(entry.key)+'</bdi></td><td>'+esc(entry.assignee)+'</td><td>'+esc(entry.type==='assignment'?'החלפה במקום '+entry.previousAssignee:entry.after==='done'?'בוצע':'לא בוצע')+'</td><td>'+esc(entry.by)+'</td><td>'+esc(new Date(entry.time).toLocaleString('he-IL',{timeZone:'America/New_York'}))+'</td></tr>'),'עדיין אין עדכונים ביומן.')+'</details>';
+  panel.querySelectorAll('[data-round-date]').forEach(button=>button.onclick=()=>{
+   roundDayChoice={date:button.dataset.roundDate,today:state.rounds.today};renderRounds(panel);
+   panel.querySelector('[data-round-date][aria-pressed=true]')?.focus();
+  });
+  panel.querySelectorAll('[data-round]').forEach(b=>b.onclick=()=>openRound(b.dataset.round));
+  panel.querySelectorAll('[data-status]').forEach(b=>b.onclick=()=>{
+   const done=b.dataset.status==='done';
+   openEditor('roundStatus',done?'סימון פעילות כבוצעה':'סימון פעילות כלא בוצעה',
+     '<p class="muted">'+esc(b.dataset.key)+'</p>',done?'✓ בוצע':'✕ לא בוצע');
+   editorContext={key:b.dataset.key,status:b.dataset.status};
+  });
+  if($('enablePush'))$('enablePush').onclick=enablePush;
+  if($('pushTiming'))$('pushTiming').onclick=async event=>{
+   const button=event.currentTarget,log=$('pushTimingLog');
+   log.hidden=!log.hidden;button.setAttribute('aria-expanded',String(!log.hidden));
+   if(log.hidden)return;
+   button.disabled=true;log.textContent='טוען זמני שליחה…';
+   try{
+    const {entries}=await api('pushDiagnostics');
+    const labels={assigned:'תחילת סבב',late:'טרם בוצע',done:'אישור ביצוע'};
+    log.innerHTML='<p class="muted">הזמנים לפי שעון ניו יורק. אישור ספק ההתראות מתעד את השליחה אליו. מועד הופעת ההתראה בטלפון תלוי גם במכשיר ובחיבור שלו.</p>'+
+     table(['סבב','סוג התראה','למי','ניסיון שליחה','תוצאה'],entries.map(entry=>'<tr><td><bdi>'+esc(entry.round)+'</bdi></td><td>'+esc(labels[entry.type]??entry.type)+'</td><td>'+esc(entry.name)+'</td><td>'+esc(new Date(entry.attemptedAt).toLocaleString('he-IL',{timeZone:'America/New_York'}))+(entry.estimated?' (משוער)':'')+'</td><td>'+esc(entry.status>=200&&entry.status<300?'התקבל אצל הספק':entry.status===404||entry.status===410?'רישום המכשיר פג':'השליחה נכשלה')+'</td></tr>'),'עדיין אין רישומי שליחה.');
+   }catch(error){log.textContent=error.message;}
+   finally{button.disabled=false;}
+  };
+  const testPush=async allDevices=>{
+   const status=$('pushTestStatus');
+   const buttons=panel.querySelectorAll('#testPush, #testPushAll, #sendPushAll, #cancelPushAll');
+   buttons.forEach(button=>button.disabled=true);
+   status.textContent='שולח התראת בדיקה…';
+   try{
+    const result=await api('testPush',{allDevices});
+    status.textContent='ספק ההתראות קיבל את הבדיקה עבור '+result.accepted+' מתוך '+result.total+' מכשירים רשומים.'+
+     (result.expired?' רישום פג ב־'+result.expired+' מכשירים. יש להפעיל בהם התראות מחדש.':'')+
+     (result.failed?' השליחה נכשלה ל־'+result.failed+' מכשירים.':'');
+    if(result.accounts?.length){
+     const list=document.createElement('ul');
+     for(const account of result.accounts){
+      const entry=document.createElement('li');
+      entry.textContent=account.name+' · '+(account.total?
+       account.accepted+' מתוך '+account.total+' התקבלו אצל הספק':'אין מכשיר רשום להתראות');
+      list.append(entry);
+     }
+     status.append(list);
+    }
+   }catch(error){status.textContent=error.message;}
+   finally{buttons.forEach(button=>button.disabled=false);}
+  };
+  if($('testPush'))$('testPush').onclick=()=>testPush(false);
+  if($('testPushAll')){
+   const showConfirmation=visible=>{
+    $('testPushAll').setAttribute('aria-expanded',String(visible));
+    $('confirmPushAll').hidden=!visible;
+    $(visible?'sendPushAll':'testPushAll').focus();
+   };
+   $('testPushAll').onclick=()=>showConfirmation($('confirmPushAll').hidden);
+   $('cancelPushAll').onclick=()=>showConfirmation(false);
+   $('sendPushAll').onclick=()=>{
+    showConfirmation(false);
+    void testPush(true);
+   };
+  }
+ }
+
+}
+function openRound(key, assignee){
+ const round=state.rounds.days.flatMap(day=>day.slots).find(slot=>slot.key===key);
+ const substitutes=state.users.filter(u=>u.active && u.id!==round?.user);
+ if(!substitutes.length){
+  $('notice').textContent=state.user.role==='admin'
+   ? 'כדי לשבץ מחליף, הגדירו תחילה סיסמת כניסה לאחד מחברי הצוות בלשונית ניהול משתמשים.'
+   : 'אין כרגע חבר צוות אחר עם חשבון פעיל. מנהל האתר יכול להפעיל חשבונות בלשונית ניהול משתמשים.';
+  $('notice').scrollIntoView({block:'nearest'});
+  return;
+ }
+ openEditor('round','שיבוץ מחליף','<p class="muted">'+esc(key)+'<br>משובץ כעת: '+esc(round?.name)+'</p><label>חבר צוות<select name="user" required><option value="">בחרו מחליף</option>'+
+   substitutes.map(u=>'<option value="'+esc(u.id)+'"'+(u.id===assignee?' selected':'')+'>'+esc(u.name)+(u.id===state.user.id?' (אני)':'')+'</option>').join('')+
+   '</select></label>','שמירת החלפה');
+ editorContext={key,expectedUser:round?.user};
+}
+async function enablePush(event){
+ const button=event.currentTarget;
+ button.disabled=true;
+ const notice=$('notice');
+ try{
+  if(/iPad|iPhone|iPod/.test(navigator.userAgent) && !navigator.standalone)
+    throw new Error('באייפון, הוסיפו את האתר למסך הבית דרך Safari ופתחו אותו מהאייקון. לאחר מכן לחצו שוב על הפעלת התראות.');
+  if(!('serviceWorker' in navigator) || !('PushManager' in window) || !('Notification' in window))
+    throw new Error('הדפדפן הזה אינו תומך בהתראות דחיפה.');
+  if(await Notification.requestPermission()!=='granted')
+    throw new Error('כדי לקבל התראות, יש לאשר אותן בהגדרות הדפדפן.');
+  await navigator.serviceWorker.register('/service-worker.js');
+  const registration=await navigator.serviceWorker.ready;
+  const sub=await registration.pushManager.getSubscription() ??
+    await registration.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:Uint8Array.from(atob(state.pushKey.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0))});
+  await api('pushSubscription',{subscription:sub.toJSON()});
+  notice.textContent='ההתראות הופעלו במכשיר הזה.';
+ }catch(error){notice.textContent=error.message;}
+ finally{button.disabled=false;}
+}
+let refreshingRounds=false;
+async function refreshVisibleRounds(){
+ if(!state.user||view!=='rounds'||document.hidden||$('modal').open||busy||refreshingRounds||$('testPush')?.disabled)return;
+ refreshingRounds=true;
+ try{await refresh();}catch{}finally{refreshingRounds=false;}
+}
+window.addEventListener('focus',refreshVisibleRounds);
+document.addEventListener('visibilitychange',refreshVisibleRounds);
+setInterval(refreshVisibleRounds,60000);
+function showView(next){routeEquipment(next,next==='inventory'?'warehouse':undefined);}
+$('botToggle').onclick=()=>{
+ $('botBox').hidden=!$('botBox').hidden;
+ $('botToggle').setAttribute('aria-expanded',String(!$('botBox').hidden));
+ if(!$('botBox').hidden)$('botForm').command.focus();
+};
+function chatMessage(text,className){
+ const history=$('botHistory');
+ const message=document.createElement('p');
+ message.className=className;
+ message.textContent=text;
+ history.append(message);
+ history.scrollTop=history.scrollHeight;
+}
+async function runChatCommand(text){
+ const schedule=text.match(/^שבץ (.+?) (\d{4}-\d{2}-\d{2}) (11:30|15:00)$/);
+ if(schedule){
+  const [,name,date,slot]=schedule;
+  const person=state.users.find(u=>u.active && [u.name,u.username].some(v=>v?.toLowerCase()===name.toLowerCase()));
+  if(!person)throw new Error('לא נמצא משתמש פעיל בשם הזה.');
+  await api('round',{key:date+' '+slot,user:person.id});
+  return 'השיבוץ של '+person.name+' נשמר.';
+ }
+ const scrap=text.match(/^(?:העבר לגריטה|לגריטה) (.+)$/);
+ if(scrap){
+  const entries=state.items.filter(i=>i.kind==='asset'&&i.count&&[i.name,i.serial].includes(scrap[1]));
+  if(entries.length!==1)throw new Error('צריך שם פריט מדויק או מספר סידורי ייחודי.');
+  await api('scrap',{item:entries[0].id,quantity:1,id:crypto.randomUUID()});
+  return 'העברתי יחידה אחת של '+entries[0].name+' לגריטה.';
+ }
+ const screens=new Map([
+  ['מלאי','inventory'],['מחסן','inventory'],['מלאי וציוד','inventory'],
+  ['גריטה','scrap'],['ניהול גריטה','scrap'],['תנועות מלאי','journal'],['יומן תנועות','journal'],
+  ['סבב השחרות והלבנות','rounds'],['סבב יומי','rounds'],['תורנויות צוות','rounds']
+ ]);
+ const screen=screens.get(text.replace(/^פתח(?: את)? /,''));
+ if(screen){showView(screen);return 'פתחתי את המסך.';}
+ const phrase=text.replace(/^(?:שחר חדש|מפקד המחסן)[,: ]*/,'');
+ const match=phrase.match(/^(.*?)\s*(לקחתי|הוצאתי|החזרתי|קלטתי|הכנסתי)\s+(.+)$/);
+ if(match){
+  const [,person,verb,description]=match;
+  const quantities=description.match(/^(\d+) (.+)$/);
+  const quantity=quantities?Number(quantities[1]):1;
+  const subject=(quantities?.[2]??description).replace(/^את /,'');
+  const stock=states.find(value=>subject.endsWith(' '+value));
+  const name=stock?subject.slice(0,-stock.length-1):subject;
+  const entries=state.items.filter(i=>[i.name,i.serial].some(v=>v && v.toLowerCase()===name.toLowerCase()));
+  if(entries.length!==1)throw new Error('צריך שם פריט מדויק או מספר סידורי ייחודי.');
+  const item=entries[0];
+  if(item.kind==='supply'&&!stock)throw new Error('בציוד מתכלה צריך לציין גם מצב מלאי אחרי התנועה.');
+  const type=verb==='החזרתי'?types[1]:/^(קל|הכ)/.test(verb)?types[2]:types[0];
+  await api('move',{item:item.id,person:person.trim()||state.user.name,type,quantity,stock,id:crypto.randomUUID()});
+  return 'רשמתי '+type+' של '+item.name+'.';
+ }
+ throw new Error('אפשר לכתוב למשל ״פתח מלאי״, ״לקחתי 2 מסכים״, ״העבר לגריטה מצלמה״ או ״שבץ עידן צור 2026-11-27 11:30״.');
+}
+$('botForm').onsubmit=async event=>{
+ event.preventDefault();
+ const form=event.currentTarget;
+ const text=form.command.value.trim();
+ if(!text||busy)return;
+ busy=true;
+ form.querySelector('button').disabled=true;
+ form.reset();
+ chatMessage(text,'chatRequest');
+ try{
+  const result=await runChatCommand(text);
+  chatMessage(result,'chatReply');
+  await refresh().catch(()=>$('notice').textContent='אפשר לרענן את הדף כדי לראות את הנתונים המעודכנים.');
+ }catch(error){chatMessage(error.message,'chatReply');}
+ finally{busy=false;form.querySelector('button').disabled=false;}
+};
+
+__PURCHASING_URLS__
+__MULTI_FILTER_SCRIPT__
+__PRINTER_SUPPLIES_SCRIPT__
+__WAREHOUSE_ORDERS_SCRIPT__
+__EQUIPMENT_SCRIPT__
+__AMAZON_PURCHASES_SCRIPT__
+refresh().catch(e=>{$('notice').textContent='טעינת המחסן נכשלה. '+e.message;}).finally(finishSiteLoading);
+</script></body></html>

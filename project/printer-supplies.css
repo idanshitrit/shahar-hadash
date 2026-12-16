@@ -1,0 +1,58 @@
+.inventoryModes{display:flex;gap:.3rem;padding:.3rem;border:1px solid var(--edge);border-radius:12px;background:#f0f5fb;width:fit-content;margin:0 0 1.1rem}
+.inventoryModes button{border:0;background:transparent;padding:.6rem .85rem}
+.inventoryModes button[aria-pressed=true]{background:#fff;box-shadow:0 2px 6px #132b4214;color:#1458a3;font-weight:700}
+.printerSummary{display:grid;grid-template-columns:1.15fr 1fr 1fr;gap:.75rem;margin:1rem 0}
+.printerMetric{padding:1.15rem;border:1px solid var(--edge);border-radius:13px;background:#f8fbff;display:grid;gap:.4rem;align-content:start}
+.printerMetric:first-child{background:#102e4c;color:white;border-color:#102e4c}
+.printerMetric strong{font-size:2rem;font-variant-numeric:tabular-nums;line-height:1}
+.printerMetric strong{direction:ltr;unicode-bidi:isolate;text-align:right}
+.printerMetric span{font-size:.9rem}
+.printerMetric small{font-size:.875rem;color:#4a6175;line-height:1.4}
+.printerMetric:first-child small{color:#cedeed}
+.printerLegend{display:flex;flex-wrap:wrap;gap:.6rem 1rem;color:#486070;font-size:.875rem;margin:.75rem 0}
+.printerLegend span{display:flex;align-items:center;gap:.35rem}
+.printerLegend i{width:.65rem;height:.65rem;border-radius:3px;background:#16a34a}
+.printerLegend .orange{background:#d97706}.printerLegend .red{background:#dc2626}
+.printerToolbar{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem;margin:1rem 0}
+.printerToolbar>input{flex:1;min-width:9rem}.printerToolbar select{width:auto;max-width:100%}
+.printerToolbar button[aria-pressed=true]{color:#1458a3;background:#e5efff;border-color:#8cb0db;font-weight:700}
+.printerPolicy,.printerSetup{border:1px solid var(--edge);border-radius:10px;padding:.85rem 1rem;background:#f8fbff;margin:.75rem 0;line-height:1.5}
+.printerPolicy summary{cursor:pointer;color:#37556d;font-size:.9rem}
+.printerPolicy p{font-size:.9rem;margin:.7rem 0 0;color:#486070}
+.printerSetup{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.75rem}
+.printerSetup p{margin:0;max-width:45rem}
+.printerGroups{column-count:2;column-gap:1rem}
+.printerFamily{display:inline-block;vertical-align:top;width:100%;break-inside:avoid;page-break-inside:avoid;border:1px solid var(--edge);border-radius:14px;overflow:hidden;min-width:0;margin:0 0 1rem}
+.printerFamilyHeader{background:linear-gradient(100deg,#f5f9fe,#eaf2fb);padding:1rem;display:flex;justify-content:space-between;align-items:center;gap:.7rem;border-bottom:1px solid var(--edge)}
+.printerFamilyHeader h3{font-size:1.05rem;line-height:1.4;margin:0 0 .35rem}
+.printerFamilyHeader p{font-size:.875rem;margin:0;color:#486070}
+.printerFamilyCount{display:grid;justify-items:center;gap:.2rem;flex-shrink:0;color:#234a74}
+.printerFamilyCount svg{width:25px;height:25px}.printerFamilyCount b{font-size:1.2rem}
+.printerSupplyRow{padding:.85rem 1rem;border-bottom:1px solid #edf1f6;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.65rem .7rem;align-items:start}
+.printerSupplyRow:last-child{border-bottom:0}
+.printerSupplyTitle{min-width:0;display:flex;align-items:baseline;gap:.45rem;font-weight:700;line-height:1.45;overflow-wrap:anywhere}
+.tonerSwatch{width:.75rem;height:.75rem;flex-shrink:0;border-radius:3px;border:1px solid #0002;background:#536677;align-self:center}
+.tonerSwatch.black{background:#152333}.tonerSwatch.cyan{background:#13afd0}.tonerSwatch.magenta{background:#ce2887}.tonerSwatch.yellow{background:#f3cf16}
+.tonerSwatch.color{background:conic-gradient(#13afd0 0 33%,#ce2887 33% 66%,#f3cf16 66%)}
+.printerWasteMark{width:1rem;height:1rem;flex-shrink:0;align-self:center;color:#486070}
+.printerSupplyValues{display:flex;gap:.6rem;align-items:center}
+.printerSupplyQty{display:grid;justify-items:center;gap:.25rem;min-width:3rem}
+.printerSupplyQty small{font-size:.875rem;color:#486070}
+.printerSupplyQty .countEditor{font-size:1.1rem;min-width:3rem}
+.printerMinimum{display:grid;justify-items:center;gap:.25rem;border:0;background:#f1f5fa;padding:.4rem .55rem;font-size:.875rem;border-radius:8px;color:#486070;min-width:3.6rem}
+.printerMinimum b{font-size:1.05rem;color:#27485f}
+.printerSupplyMeta{min-width:0;display:flex;flex-wrap:wrap;gap:.35rem .6rem;align-items:center;font-size:.875rem;color:#486070;margin-top:.4rem}
+.printerSupplyMeta .deficit{color:#9a3412;font-weight:700}
+.printerSupplyMeter{height:4px;border-radius:8px;background:#e6edf4;overflow:hidden;margin-top:.6rem;max-width:15rem}
+.printerSupplyMeter span{height:100%;display:block;background:#15954a}.printerSupplyMeter.warn span{background:#d97706}.printerSupplyMeter.bad span{background:#dc2626}
+.printerSupplyDetails{font-size:.875rem;font-weight:400;color:#486070;line-height:1.5;margin-top:.5rem;min-width:0;overflow-wrap:anywhere}
+.printerSupplyDetails summary{color:#1458a3;cursor:pointer}
+.printerSupplyDetails ul{list-style:none;padding:0;margin:.5rem 0;display:grid;gap:.3rem}
+.printerSupplyDetails li{padding:.3rem .4rem;background:#f3f7fb;border-radius:5px}
+.printerSupplyDetails p{margin:.5rem 0}.printerSupplyDetails a{color:#1458a3}
+.printerSupplyRecords{grid-column:1/-1;display:grid;gap:.3rem;font-size:.875rem}
+.printerSupplyRecords button{display:flex;justify-content:space-between;text-align:start;padding:.5rem .65rem}
+.printerStockHint{padding:.65rem;background:#f0f6fc;border-radius:8px;margin:0;font-size:.9rem;line-height:1.5}
+.printerPolicyChoices{display:flex;gap:.5rem;align-items:center}
+@media(max-width:950px){.printerGroups{column-count:1}}
+@media(max-width:550px){.printerSummary{gap:.4rem;grid-template-columns:1fr 1fr}.printerMetric{padding:.9rem .7rem}.printerMetric:first-child{grid-column:1/-1;grid-template-columns:auto 1fr;align-items:center;gap:.4rem .8rem}.printerMetric:first-child small{grid-column:2}.printerMetric strong{font-size:1.8rem}.printerToolbar>input{flex-basis:100%}.printerSupplyRow{padding:.8rem .65rem;gap:.5rem}.printerSupplyValues{gap:.35rem}.printerFamilyHeader{padding:.85rem .7rem}.printerSupplyTitle{font-size:.95rem}.printerSupplyDetails{font-size:.875rem}.inventoryModes{max-width:100%}.inventoryModes button{font-size:.9rem;padding:.6rem .65rem}}
